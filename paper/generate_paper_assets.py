@@ -43,6 +43,7 @@ UNCERTAINTY_RESULTS = ROOT / "results" / "uncertainty_rve_analysis.json"
 SURROGATE_RESULTS   = ROOT / "results" / "surrogate_training_results.json"
 MULTISEED_RESULTS   = ROOT / "results" / "parametric_multi_seed_results.json"
 NREL_STATS          = ROOT / "results" / "nrel_homogenization_statistics.csv"
+NREL_RVE_CSV        = ROOT / "results" / "nrel_homogenization_rve_study.csv"
 NREL_RVE_JSON       = ROOT / "results" / "nrel_homogenization_rve_study.json"
 PYBAMM_RESULTS      = ROOT / "results" / "pybamm_validation_results.json"
 
@@ -567,15 +568,21 @@ def save_uncertainty_rve_figures():
 # 11. NREL multi-RVE statistical homogenisation
 # ---------------------------------------------------------------------------
 def save_nrel_multirve_figures():
-    """Figures from nrel_homogenization_statistics.csv and nrel_homogenization_rve_study.json."""
+    """Figures from nrel_homogenization_rve_study.csv and nrel_rve_convergence.json.
+
+    nrel_homogenization_rve_study.csv has one row per sub-volume (20 rows) with
+    columns: sub_volume_index, tortuosity_z, D_eff_z, porosity, ...
+    nrel_homogenization_statistics.csv is the aggregate summary (long format) and
+    is NOT used for per-RVE strip charts.
+    """
     import csv
 
-    if not NREL_STATS.exists():
-        print("  [skip] NREL statistics CSV not found")
+    if not NREL_RVE_CSV.exists():
+        print("  [skip] NREL per-RVE CSV not found")
         return
 
-    # Load per-RVE rows
-    with NREL_STATS.open(encoding="utf-8") as fh:
+    # Load per-RVE rows (one row per sub-volume)
+    with NREL_RVE_CSV.open(encoding="utf-8") as fh:
         reader = csv.DictReader(fh)
         rows = list(reader)
 
@@ -586,8 +593,8 @@ def save_nrel_multirve_figures():
         v = row.get(key, "")
         return float(v) if v not in ("", "nan", "NaN") else math.nan
 
-    tau_z = [_f(r, "tortuosity_z") for r in rows]
-    d_eff = [_f(r, "D_eff_z_m2_s") for r in rows]
+    tau_z  = [_f(r, "tortuosity_z") for r in rows]
+    d_eff  = [_f(r, "D_eff_z") for r in rows]   # column is D_eff_z in rve_study.csv
     rve_ids = list(range(1, len(rows) + 1))
 
     tau_z_finite = [v for v in tau_z if math.isfinite(v)]
