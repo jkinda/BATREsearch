@@ -54,8 +54,8 @@ from the NMC\,1-UNCAL tomography dataset yields \(\tau_z = 2.04 \pm 0.64\) and
 at 47\,\% porosity, with RVE convergence confirmed at 24 voxels — in quantitative
 agreement with EIS-measured tortuosities for NMC electrodes at comparable porosities.
 A 22-case parametric sweep qualified by five-seed 95\,\% confidence intervals reveals that
-near-percolation-threshold designs (20\,\% porosity, 24\,\% CBD) exhibit coefficient of
-variation exceeding 1.0, flagging conditions where single-seed results are unreliable.
+near-percolation-threshold designs (high CBD loading and coarse particle size) exhibit
+\(\mathrm{CV}(\tau_z) > 1.0\), flagging conditions where single-seed results are unreliable.
 A Gaussian process regression (GPR) surrogate trained on all 22 PUMA-labelled cases achieves
 a leave-one-out cross-validated mean \(R^2 = 0.53\) across 15 effective-property targets
 with 95.8\,\% empirical coverage of 95\,\% predictive intervals and runs at
@@ -314,21 +314,36 @@ even at moderate porosity.
 
 Each of the 22 parametric cases was repeated for five statistically independent random seeds
 (seed offsets 0, 300, 600, 900, 1200 relative to the base seed), yielding 110 PUMA
-simulations in total (109/110 successful; one failure due to solver breakdown at
-\(\varepsilon = 0.20\), seed 421).
-Results are reported as mean~$\pm$~95\,\% CI, computed from the Student~$t$-distribution
-with $n-1 = 4$ degrees of freedom.
+simulations in total (109/110 converged; one solver failure at \(\varepsilon = 0.20\),
+seed~421).
+An additional 13 converged seeds produced pore networks with \(\mathrm{connectivity}_z < 0.05\)
+(geometrically disconnected in the through-thickness direction); for these seeds PUMA returns
+\(D_{\mathrm{eff},z} \approx 10^{-17}~\mathrm{m^2\,s^{-1}}\) and \(\tau_z > 10^5\), which
+are data-quality artefacts rather than physical tortuosities.
+These seeds are excluded from per-case means and confidence intervals.
+Results are reported as mean~$\pm$~95\,\% CI from the Student~$t$-distribution
+with $n_{\mathrm{ok}}-1$ degrees of freedom, where $n_{\mathrm{ok}}$ counts only
+connected seeds.
 
 Figures~\ref{fig:ms_porosity}--\ref{fig:ms_cv} present the qualified design maps.
 A critical finding is that designs near the percolation threshold exhibit dramatically
-elevated variability:
+elevated variability in \(\tau_z\):
 \begin{itemize}
-  \item porosity \(= 0.20\): \(\mathrm{CV}(D_{\mathrm{eff},z}) = 0.63\)
-  \item CBD fraction \(= 0.24\): \(\mathrm{CV}(D_{\mathrm{eff},z}) = 1.02\)
-  \item coarse particle-size distribution: \(\mathrm{CV}(D_{\mathrm{eff},z}) = 1.20\)
+  \item CBD fraction \(= 0.24\): \(\mathrm{CV}(\tau_z) = 1.21\),
+        \(\mathrm{CV}(D_{\mathrm{eff},z}) = 0.79\)
+  \item coarse particle-size distribution: \(\mathrm{CV}(\tau_z) = 1.07\),
+        \(\mathrm{CV}(D_{\mathrm{eff},z}) = 0.66\)
+  \item baseline particle-size distribution: \(\mathrm{CV}(\tau_z) = 1.08\),
+        \(\mathrm{CV}(D_{\mathrm{eff},z}) = 0.55\)
 \end{itemize}
 For these conditions, the single-seed design-map value is unreliable and multi-seed analysis
 is required before making design decisions.
+By contrast, porosity~\(= 0.20\) yields \(\mathrm{CV}(\tau_z) = 0.22\) and
+\(\mathrm{CV}(D_{\mathrm{eff},z}) = 0.26\) after disconnected seeds are excluded,
+confirming that the pore network geometry at low porosity is reproducible despite being near
+the percolation threshold.
+The apparent high variability previously attributed to porosity~\(= 0.20\) was a
+data-quality artefact from one disconnected seed, not genuine geometric uncertainty.
 The CV heatmap (Figure~\ref{fig:ms_cv}) provides a complete qualification landscape across
 all 22 cases and five transport metrics.
 
@@ -723,12 +738,19 @@ Electronic conductivity shows the opposite trend — calendering increases \(\si
 by compressing the CBD network — demonstrating that the two most important transport
 properties for battery performance evolve in opposite directions under calendering.
 
-The multi-seed parametric study adds statistical credibility to the design maps.
-The most important finding is that near-percolation-threshold conditions
-(low porosity, high CBD, coarse PSD) have CV\,$>$\,1 for \(D_{\mathrm{eff},z}\), meaning
-that a single microstructure realisation cannot represent the expected performance of that
-design point. Any publication reporting design-map data from such conditions without
-multi-seed qualification risks drawing incorrect conclusions.
+The multi-seed parametric study adds statistical credibility to the design maps and reveals
+an important data-quality issue: seeds that produce geometrically disconnected pore networks
+(connectivity\(_z < 0.05\)) return astronomically large tortuosities that are artefacts, not
+physical values. After masking 13 such seeds across 8 cases, the corrected variability
+landscape shows that near-percolation-threshold conditions — specifically high CBD loading
+(0.24) and coarse or baseline particle-size distributions — have \(\mathrm{CV}(\tau_z) > 1\),
+meaning that a single microstructure realisation cannot represent the expected performance of
+that design point.
+Low porosity (0.20), previously flagged as highly variable, is in fact among the most
+reproducible cases (\(\mathrm{CV}(\tau_z) = 0.22\)) once disconnected seeds are excluded,
+illustrating the importance of connectivity-aware post-processing.
+Any publication reporting design-map data from near-percolation conditions without
+multi-seed qualification and disconnection screening risks drawing incorrect conclusions.
 
 The NREL validation provides both quantitative confidence and a methodological precedent.
 The 20-RVE mean \(\bar{\tau}_z = 2.04 \pm 0.64\) is in quantitative agreement with
@@ -803,8 +825,10 @@ composite battery electrodes. The key quantitative findings are:
         an independently published geometry and establishing a minimum RVE size of
         24 voxels for this electrode.
   \item A 22-case parametric sweep qualified by five-seed 95\,\% CIs identifies
-        near-percolation-threshold conditions (CV\,$>$\,1) where single-seed design
-        maps are statistically unreliable.
+        near-percolation-threshold conditions — high CBD loading (24\,\%) and coarse
+        particle-size distributions (\(\mathrm{CV}(\tau_z) > 1\)) — where single-seed
+        design maps are statistically unreliable; low-porosity designs are reproducible
+        once geometrically disconnected seeds are excluded.
   \item A GPR surrogate trained on all 22 cases achieves mean LOO R\textsuperscript{2} = 0.53
         with 95.8\,\% calibrated coverage and runs at $4342\times$ the speed of PUMA,
         enabling instant uncertainty-qualified property prediction for new microstructure designs.
