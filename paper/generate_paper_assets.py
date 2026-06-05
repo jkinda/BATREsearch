@@ -44,6 +44,7 @@ SURROGATE_RESULTS   = ROOT / "results" / "surrogate_training_results.json"
 MULTISEED_RESULTS   = ROOT / "results" / "parametric_multi_seed_results.json"
 NREL_STATS          = ROOT / "results" / "nrel_homogenization_statistics.csv"
 NREL_RVE_JSON       = ROOT / "results" / "nrel_homogenization_rve_study.json"
+PYBAMM_RESULTS      = ROOT / "results" / "pybamm_validation_results.json"
 
 # ---------------------------------------------------------------------------
 # Colour palette (Okabe-Ito, 2008 — universally colour-blind-safe)
@@ -875,6 +876,109 @@ def save_surrogate_figures():
 
 
 # ---------------------------------------------------------------------------
+# PyBaMM DFN Transport Validation
+# ---------------------------------------------------------------------------
+def save_pybamm_validation_figures() -> None:
+    """Discharge voltage curves: Bruggeman vs PUMA transport (DFN, Ecker2015)."""
+    if not PYBAMM_RESULTS.exists():
+        print("[skip] pybamm_validation_results.json not found")
+        return
+
+    data = json.loads(PYBAMM_RESULTS.read_text(encoding="utf-8"))
+    scenarios = data.get("scenarios", [])
+    if not scenarios:
+        return
+
+    # Colour and style maps (Bruggeman = dashed black; PUMA classes = colours)
+    style_map = {
+        "Bruggeman_default":    {"color": OI["black"],     "ls": "--",  "lw": 1.8, "label": "Bruggeman (τ≈1.94)"},
+        "random_particle_packing": {"color": OI["blue"],      "ls": "-",   "lw": 1.6, "label": "Random packing (τ=11.2)"},
+        "calendered_compressed":   {"color": OI["vermillion"],"ls": "-",   "lw": 1.6, "label": "Calendered (τ=18.2)"},
+        "graded_porosity":         {"color": OI["green"],     "ls": "-",   "lw": 1.6, "label": "Graded porosity (τ=3.2)"},
+    }
+
+    c_rate_keys = [("C0p5rate", "0.5 C"), ("C1p0rate", "1 C")]
+
+    # ── Figure 1: side-by-side voltage vs SoD at 0.5C and 1C ──
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.5), constrained_layout=True)
+
+    for ax, (c_key, c_label) in zip(axes, c_rate_keys):
+        for s in scenarios:
+            ec = s["electrode_class"]
+            style = style_map.get(ec, {"color": OI["purple"], "ls": "-", "lw": 1.4, "label": ec})
+            if c_key not in s:
+                continue
+            sod = np.array(s[c_key]["sod"])
+            V   = np.array(s[c_key]["voltage_V"])
+            ax.plot(sod * 100, V, **style)
+
+        ax.set_xlabel("State of discharge (%)")
+        ax.set_ylabel("Terminal voltage (V)")
+        ax.set_title(f"DFN discharge — {c_label}")
+        ax.set_xlim(0, 100)
+        ax.set_ylim(2.4, 4.3)
+        ax.axhline(2.5, color=OI["orange"], lw=0.8, ls=":", label="Cutoff 2.5 V")
+        ax.legend(fontsize=8, loc="lower left")
+        ax.grid(alpha=0.25)
+
+    fig.suptitle(
+        "PyBaMM DFN — PUMA vs Bruggeman transport (Ecker2015, LCO/graphite)",
+        fontsize=11,
+    )
+    savefig(fig, "fig_pybamm_voltage_curves")
+
+    # ── Figure 2: voltage depression bar chart at 90% SoD ──
+    fig2, axes2 = plt.subplots(1, 2, figsize=(9, 4.5), constrained_layout=True)
+
+    puma_classes = [
+        s for s in scenarios if s["electrode_class"] != "Bruggeman_default"
+    ]
+    brugge = next(
+        (s for s in scenarios if s["electrode_class"] == "Bruggeman_default"), None
+    )
+
+    for ax2, (c_key, c_label) in zip(axes2, c_rate_keys):
+        if brugge is None or c_key not in brugge:
+            continue
+        v_ref = brugge[c_key]["v_at_sod"]["0.9"]
+
+        classes = [s["electrode_class"] for s in puma_classes if c_key in s]
+        delta_mv = [
+            (s[c_key]["v_at_sod"]["0.9"] - v_ref) * 1000
+            for s in puma_classes if c_key in s
+        ]
+        colors = [
+            style_map.get(ec, {}).get("color", OI["purple"]) for ec in classes
+        ]
+        x_labels = [
+            style_map.get(ec, {}).get("label", ec).split("(")[0].strip()
+            for ec in classes
+        ]
+
+        bars = ax2.barh(x_labels, delta_mv, color=colors, edgecolor="white", height=0.5)
+        ax2.axvline(0, color=OI["black"], lw=0.8)
+        ax2.set_xlabel("ΔV vs Bruggeman at 90% SoD (mV)")
+        ax2.set_title(f"{c_label} — voltage depression (PUMA vs Bruggeman)")
+        ax2.grid(axis="x", alpha=0.25)
+
+        for bar, dv in zip(bars, delta_mv):
+            ax2.text(
+                dv - 0.5 if dv < 0 else dv + 0.5,
+                bar.get_y() + bar.get_height() / 2,
+                f"{dv:.1f} mV",
+                va="center",
+                ha="right" if dv < 0 else "left",
+                fontsize=9,
+            )
+
+    fig2.suptitle(
+        "PUMA vs Bruggeman voltage depression at 90% SoD (DFN, Ecker2015)",
+        fontsize=11,
+    )
+    savefig(fig2, "fig_pybamm_voltage_depression")
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 def main():
@@ -926,6 +1030,9 @@ def main():
 
     print("Surrogate figures …")
     save_surrogate_figures()
+
+    print("PyBaMM validation figures …")
+    save_pybamm_validation_figures()
 
     print("Done.")
 

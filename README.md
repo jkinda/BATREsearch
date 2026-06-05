@@ -44,6 +44,7 @@ This repository contains the complete reproducible computational workflow for th
 ├── run_battery_model_coupling.py         # Battery model coupling across all cases
 ├── run_validation_benchmarks.py          # Literature + NREL validation
 ├── run_surrogate_training.py             # GPR training + analytic LOO evaluation
+├── run_pybamm_validation.py              # DFN electrochemical validation (PyBaMM + Ecker2015)
 │
 ├── Multiscale_homogenization_composites.ipynb  # Master analysis notebook
 │
@@ -185,13 +186,28 @@ python run_surrogate_training.py
 ```
 Output: `results/surrogate_training_results.json`, `results/surrogate_loo_scores.csv`
 
-### Step 9 — Regenerate all publication figures
+### Step 9 — PyBaMM DFN electrochemical validation
+
+Requires: `pip install pybamm` (tested with 26.6.0.0)
+
+```bash
+python run_pybamm_validation.py
+```
+Output: `results/pybamm_validation_results.json`, `results/pybamm_validation_summary.csv`
+
+Runs the full Doyle–Fuller–Newman (DFN) model (PyBaMM, Ecker2015 LCO/graphite
+parameter set) for each PUMA-derived transport scenario at 0.5 C and 1 C.
+The Ecker2015 chemistry matches the CALCE CS2 cell (LiCoO2/graphite, 2.5–4.2 V).
+CALCE CS2_8 and CS2_35 datasets are archived in `data/calce/` (see §3 below).
+
+### Step 10 — Regenerate all publication figures
 
 ```bash
 python paper/generate_paper_assets.py
 ```
-Output: `paper/figures/fig_*.pdf` and `paper/figures/fig_*.png` (24 figures, 300 DPI,
-Okabe-Ito colour palette)
+Output: `paper/figures/fig_*.pdf` and `paper/figures/fig_*.png` (26 figures, 300 DPI,
+Okabe-Ito colour palette, includes `fig_pybamm_voltage_curves` and
+`fig_pybamm_voltage_depression`)
 
 ### Run all unit tests
 
@@ -213,6 +229,7 @@ python -m pytest tests/ -v
 | `run_parametric_battery_design_study.py` | ~15 min |
 | `run_parametric_multi_seed.py` | ~73 min (110 PUMA runs) |
 | `run_surrogate_training.py` | ~2 min |
+| `run_pybamm_validation.py` | ~5 min (8 DFN simulations) |
 | `paper/generate_paper_assets.py` | ~30 s |
 
 Times measured on a single-core laptop with pumapy 3.2.2. Parallelising over seeds in

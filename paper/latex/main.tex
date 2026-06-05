@@ -411,6 +411,71 @@ Graded     & Bruggeman scalar   & 3.495 & 0.255 & 0.12 & 34.9 & 1.981\\
   \label{fig:batterymodel}
 \end{figure}
 
+\subsection{PyBaMM DFN electrochemical validation}
+\label{sec:pybamm}
+
+To validate the transport-correction impact at the full-cell electrochemical level, PUMA-derived
+tortuosities are injected into the Doyle--Fuller--Newman (DFN) model \citep{doyle1993modeling}
+via PyBaMM~26.6~\citep{sulzer2021python}.
+An effective positive-electrode Bruggeman exponent $\beta_{\mathrm{eff}}$ is computed from
+the PUMA through-thickness tortuosity $\tau_z$ and electrode porosity $\varepsilon$ as:
+\begin{equation}
+  \beta_{\mathrm{eff}} = \frac{\ln(\varepsilon/\tau_z)}{\ln\varepsilon},
+  \label{eq:beta_eff}
+\end{equation}
+so that the effective electrolyte diffusivity $D_e^\mathrm{eff} = D_e\,\varepsilon^{\beta_\mathrm{eff}}
+= D_e\,\varepsilon/\tau_z$ exactly matches the PUMA result.
+The Ecker2015 LCO/graphite parameter set ($\varepsilon_+ = 0.296$, $\beta_\mathrm{default}=1.544$,
+lower cutoff~\SI{2.5}{V}, upper cutoff~\SI{4.2}{V}) is used for all simulations; this chemistry
+matches the CALCE CS2 cell (LiCoO\textsubscript{2}/graphite prismatic, 1.1\,Ah, 2.5--4.2\,V).%
+\footnote{CALCE CS2\_8 (0.5\,C) and CS2\_35 (1\,C) datasets were downloaded and archived
+(\texttt{data/calce/}) \citep{calce2025cs2}. Both use a CADEX short-pulse protocol
+($\approx$110\,s discharge segments); full CC discharge curves are not available for direct
+overlay at the single-cycle level.}
+
+Table~\ref{tab:pybamm} summarises the DFN discharge voltage at 50\,\% and 90\,\% state-of-discharge
+(SoD) for each transport scenario at 0.5\,C and 1\,C.
+The calendered electrode ($\tau_z = 18.2$, $\beta_\mathrm{eff}=3.38$) depresses the terminal
+voltage by \SI{19.5}{mV} at 0.5\,C and \SI{44.3}{mV} at 1\,C relative to the Bruggeman baseline
+at 90\,\% SoD, consistent with the larger transport penalty established by PUMA.
+The graded-porosity architecture ($\tau_z = 3.2$, $\beta_\mathrm{eff}=2.11$) recovers to
+within \SI{5}{mV} of Bruggeman, confirming its near-optimum through-thickness connectivity.
+Voltage and SoD profiles are shown in Figure~\ref{fig:pybamm}.
+
+\begin{table}[htbp]
+\centering
+\caption{DFN discharge voltage (Ecker2015 LCO/graphite) for each PUMA transport scenario.
+         $\tau_z$ values from PUMA finite-volume homogenisation (Table~\ref{tab:batterymodel}).
+         Bruggeman baseline: $\beta=1.544$, $\tau_\mathrm{eff}\approx 1.94$.}
+\label{tab:pybamm}
+\small
+\begin{tabular}{llccccc}
+\toprule
+Electrode class & $\tau_z$ & $\beta_\mathrm{eff}$ &
+  \multicolumn{2}{c}{0.5\,C — $V$ [V]} &
+  \multicolumn{2}{c}{1\,C — $V$ [V]} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & & & 50\,\%\,SoD & 90\,\%\,SoD & 50\,\%\,SoD & 90\,\%\,SoD \\
+\midrule
+Bruggeman default     & 1.94  & 1.544 & 3.753 & 3.419 & 3.708 & 3.385 \\
+Random packing        & 11.21 & 3.241 & 3.740 & 3.403 & 3.679 & 3.350 \\
+Calendered            & 18.22 & 3.383 & 3.737 & 3.399 & 3.671 & 3.341 \\
+Graded porosity       & 3.20  & 2.110 & 3.751 & 3.416 & 3.704 & 3.380 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{fig_pybamm_voltage_curves.pdf}
+  \caption{DFN discharge voltage versus state of discharge (SoD) for each PUMA transport
+           scenario at 0.5\,C (left) and 1\,C (right). Dashed black = Bruggeman baseline;
+           solid coloured lines = PUMA-corrected transport. Calendered electrode (red)
+           shows largest voltage depression; graded-porosity architecture (green) nearly
+           recovers Bruggeman performance.}
+  \label{fig:pybamm}
+\end{figure}
+
 \subsection{Validation and benchmarking}
 \label{sec:validation}
 
