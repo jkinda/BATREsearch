@@ -22,32 +22,32 @@
   "literature_envelope_validation": [
     {
       "case": "random_particle_packing",
-      "porosity": 0.34,
-      "tau_z": 11.213946196980057,
-      "tau_bruggeman": 1.7149858514250884,
-      "tau_vs_bruggeman": 6.5387980825974115,
+      "porosity": 0.339996337890625,
+      "tau_z": 3.288910741746654,
+      "tau_bruggeman": 1.7149950874787645,
+      "tau_vs_bruggeman": 1.9177377041830028,
       "within_broad_literature_tau_2p5_to_30": true,
-      "sigma_z_S_m": 1.368660421462142,
+      "sigma_z_S_m": 0.9853544210808978,
       "within_screening_electrode_conductivity_1e_minus2_to_1e2_S_m": true
     },
     {
       "case": "calendered_compressed",
-      "porosity": 0.29575,
-      "tau_z": 18.219937143964877,
-      "tau_bruggeman": 1.8388132451298362,
-      "tau_vs_bruggeman": 9.908530511307248,
+      "porosity": 0.29422760009765625,
+      "tau_z": 4.393937103008372,
+      "tau_bruggeman": 1.8435643243092823,
+      "tau_vs_bruggeman": 2.3833923476766254,
       "within_broad_literature_tau_2p5_to_30": true,
-      "sigma_z_S_m": 1.459349998902181,
+      "sigma_z_S_m": 1.08571108029254,
       "within_screening_electrode_conductivity_1e_minus2_to_1e2_S_m": true
     },
     {
       "case": "graded_porosity",
-      "porosity": 0.35025,
-      "tau_z": 3.2027892421122197,
-      "tau_bruggeman": 1.6897051510549954,
-      "tau_vs_bruggeman": 1.8954722604192247,
+      "porosity": 0.35009765625,
+      "tau_z": 4.172798437923369,
+      "tau_bruggeman": 1.690072745663508,
+      "tau_vs_bruggeman": 2.469005223964584,
       "within_broad_literature_tau_2p5_to_30": true,
-      "sigma_z_S_m": 0.0642807027113812,
+      "sigma_z_S_m": 0.06304501138737156,
       "within_screening_electrode_conductivity_1e_minus2_to_1e2_S_m": true
     }
   ],
@@ -55,12 +55,12 @@
     "lower_porosity_after_calendering": true,
     "higher_tortuosity_after_calendering": true,
     "higher_electronic_conductivity_after_calendering": true,
-    "random_porosity": 0.34,
-    "calendered_porosity": 0.29575,
-    "random_tau_z": 11.213946196980057,
-    "calendered_tau_z": 18.219937143964877,
-    "random_sigma_z": 1.368660421462142,
-    "calendered_sigma_z": 1.459349998902181
+    "random_porosity": 0.339996337890625,
+    "calendered_porosity": 0.29422760009765625,
+    "random_tau_z": 3.288910741746654,
+    "calendered_tau_z": 4.393937103008372,
+    "random_sigma_z": 0.9853544210808978,
+    "calendered_sigma_z": 1.08571108029254
   },
   "published_geometry_benchmark": {
     "validation": {

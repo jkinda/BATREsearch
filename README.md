@@ -17,8 +17,8 @@ This repository contains the complete reproducible computational workflow for th
 
 | Finding | Value |
 |---|---|
-| Bruggeman overestimate of D_eff,z (calendered) | **9.9×** |
-| 4C voltage loss underestimate vs PUMA (calendered) | **6.4×** |
+| Bruggeman overestimate of D_eff,z (calendered) | **2.15×** |
+| 4C voltage loss underestimate vs PUMA (calendered) | **1.71×** |
 | NREL NMC 1-UNCAL tortuosity (20 RVEs, 47% porosity) | **τ_z = 2.04 ± 0.64** |
 | RVE convergence size | **24 voxels** |
 | GPR surrogate LOO mean R² (15 targets) | **0.53** |

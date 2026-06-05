@@ -36,8 +36,8 @@
 % ============================================================
 \begin{abstract}
 Scalar Bruggeman transport corrections overestimate through-thickness effective diffusivity
-by \(9.9\times\) and underpredict 4C discharge voltage loss by \(6.4\times\) in a
-calendered NMC cathode (PUMA:\ \SI{3.014}{V}; Bruggeman:\ \SI{3.635}{V}), exposing
+by \(2.15\times\) and underpredict 4C discharge voltage loss by \(1.71\times\) in a
+calendered NMC cathode (PUMA:\ \SI{3.549}{V}; Bruggeman:\ \SI{3.632}{V}), exposing
 a systematic design blind spot that motivates microstructure-resolved analysis.
 Here we develop a reproducible finite-volume homogenisation workflow for composite battery
 electrodes using voxelised three-phase maps and NASA PUMA cell solvers.
@@ -248,10 +248,10 @@ three-phase electrode microstructures.
 
 Table~\ref{tab:tensors} reports the full diagonal tensors for the three electrode classes.
 The calendered electrode remains fully connected in all directions, but through-thickness
-tortuosity rises to 18.2, demonstrating that connectivity alone is insufficient for
+tortuosity rises to 4.4, demonstrating that connectivity alone is insufficient for
 characterising ionic transport.
-Through-thickness \(D_{\mathrm{eff},z}\) is 10.1\,\% of the Bruggeman estimate for the
-calendered electrode, while the graded architecture achieves 52.8\,\%.
+Through-thickness \(D_{\mathrm{eff},z}\) is 46.4\,\% of the Bruggeman estimate for the
+calendered electrode, while the graded architecture achieves 40.9\,\%.
 
 \begin{table}[htbp]
 \centering
@@ -263,23 +263,23 @@ calendered electrode, while the graded architecture achieves 52.8\,\%.
 \toprule
 Class & Quantity & \(x\) & \(y\) & \(z\) & Max/min\\
 \midrule
-Random    & \(D_{\mathrm{eff}}\) [m\(^2\)s\(^{-1}\)]      & \(4.558{\times}10^{-11}\) & \(5.418{\times}10^{-11}\) & \(7.883{\times}10^{-12}\) & 6.87\\
-Random    & \(\kappa_{\mathrm{eff}}\) [S\,m\(^{-1}\)]       & 0.175 & 0.208 & 0.030 & 6.87\\
-Random    & \(\sigma_{\mathrm{eff}}\) [S\,m\(^{-1}\)]       & 0.724 & 1.515 & 1.369 & 2.09\\
-Random    & \(\lambda_{\mathrm{eff}}\) [W\,m\(^{-1}\)K\(^{-1}\)] & 1.324 & 1.288 & 1.006 & 1.32\\
-Random    & \(\tau\) [-]                                      & 1.939 & 1.632 & 11.21 & 6.87\\
+Random    & \(D_{\mathrm{eff}}\) [m\(^2\)s\(^{-1}\)]      & \(3.287{\times}10^{-11}\) & \(3.351{\times}10^{-11}\) & \(2.952{\times}10^{-11}\) & 1.14\\
+Random    & \(\kappa_{\mathrm{eff}}\) [S\,m\(^{-1}\)]       & 0.126 & 0.129 & 0.114 & 1.14\\
+Random    & \(\sigma_{\mathrm{eff}}\) [S\,m\(^{-1}\)]       & 0.755 & 1.047 & 0.985 & 1.39\\
+Random    & \(\lambda_{\mathrm{eff}}\) [W\,m\(^{-1}\)K\(^{-1}\)] & 1.232 & 1.208 & 1.193 & 1.03\\
+Random    & \(\tau\) [-]                                      & 3.073 & 4.528 & 3.289 & 1.47\\
 \midrule
-Calendered & \(D_{\mathrm{eff}}\) [m\(^2\)s\(^{-1}\)]      & \(2.916{\times}10^{-11}\) & \(4.049{\times}10^{-11}\) & \(4.220{\times}10^{-12}\) & 9.59\\
-Calendered & \(\kappa_{\mathrm{eff}}\) [S\,m\(^{-1}\)]       & 0.112 & 0.156 & 0.016 & 9.59\\
-Calendered & \(\sigma_{\mathrm{eff}}\) [S\,m\(^{-1}\)]       & 0.999 & 1.760 & 1.459 & 1.76\\
-Calendered & \(\lambda_{\mathrm{eff}}\) [W\,m\(^{-1}\)K\(^{-1}\)] & 1.344 & 1.309 & 1.038 & 1.29\\
-Calendered & \(\tau\) [-]                                      & 2.637 & 1.899 & 18.22 & 9.59\\
+Calendered & \(D_{\mathrm{eff}}\) [m\(^2\)s\(^{-1}\)]      & \(2.195{\times}10^{-11}\) & \(2.225{\times}10^{-11}\) & \(1.926{\times}10^{-11}\) & 1.16\\
+Calendered & \(\kappa_{\mathrm{eff}}\) [S\,m\(^{-1}\)]       & 0.084 & 0.086 & 0.074 & 1.16\\
+Calendered & \(\sigma_{\mathrm{eff}}\) [S\,m\(^{-1}\)]       & 0.926 & 1.161 & 1.086 & 1.25\\
+Calendered & \(\lambda_{\mathrm{eff}}\) [W\,m\(^{-1}\)K\(^{-1}\)] & 1.259 & 1.237 & 1.222 & 1.03\\
+Calendered & \(\tau\) [-]                                      & 4.153 & 7.034 & 4.394 & 1.69\\
 \midrule
-Graded     & \(D_{\mathrm{eff}}\) [m\(^2\)s\(^{-1}\)]       & \(1.427{\times}10^{-11}\) & \(1.310{\times}10^{-11}\) & \(2.843{\times}10^{-11}\) & 2.17\\
-Graded     & \(\kappa_{\mathrm{eff}}\) [S\,m\(^{-1}\)]       & 0.055 & 0.050 & 0.109 & 2.17\\
-Graded     & \(\sigma_{\mathrm{eff}}\) [S\,m\(^{-1}\)]       & 0.053 & 0.053 & 0.064 & 1.22\\
-Graded     & \(\lambda_{\mathrm{eff}}\) [W\,m\(^{-1}\)K\(^{-1}\)] & 1.130 & 1.147 & 1.204 & 1.07\\
-Graded     & \(\tau\) [-]                                      & 6.381 & 6.949 & 3.203 & 2.17\\
+Graded     & \(D_{\mathrm{eff}}\) [m\(^2\)s\(^{-1}\)]       & \(1.784{\times}10^{-11}\) & \(1.650{\times}10^{-11}\) & \(2.201{\times}10^{-11}\) & 1.33\\
+Graded     & \(\kappa_{\mathrm{eff}}\) [S\,m\(^{-1}\)]       & 0.069 & 0.064 & 0.085 & 1.33\\
+Graded     & \(\sigma_{\mathrm{eff}}\) [S\,m\(^{-1}\)]       & 0.052 & 0.052 & 0.063 & 1.21\\
+Graded     & \(\lambda_{\mathrm{eff}}\) [W\,m\(^{-1}\)K\(^{-1}\)] & 1.145 & 1.140 & 1.192 & 1.05\\
+Graded     & \(\tau\) [-]                                      & 5.114 & 5.591 & 4.173 & 1.34\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -377,10 +377,10 @@ all 22 cases and five transport metrics.
 Table~\ref{tab:batterymodel} compares PUMA-derived tensor inputs with Bruggeman scalar
 inputs at 4C.
 The calendered electrode is the most illustrative case: PUMA predicts a terminal voltage of
-\SI{3.014}{V} (voltage loss \SI{0.736}{V}), while Bruggeman predicts \SI{3.635}{V}
-(voltage loss \SI{0.115}{V}) — a $6.4\times$ underestimate of the transport penalty.
-For \(D_{\mathrm{eff},z}\), the PUMA value is only 10.1\,\% of the Bruggeman estimate
-($9.9\times$ overestimate).
+\SI{3.549}{V} (voltage loss \SI{0.201}{V}), while Bruggeman predicts \SI{3.632}{V}
+(voltage loss \SI{0.118}{V}) — a $1.71\times$ underestimate of the transport penalty.
+For \(D_{\mathrm{eff},z}\), the PUMA value is only 46.4\,\% of the Bruggeman estimate
+($2.15\times$ overestimate).
 Figure~\ref{fig:batterymodel} shows voltage, concentration polarisation, heat generation,
 and voltage loss across all electrode classes and C-rates.
 
@@ -393,12 +393,12 @@ and voltage loss across all electrode classes and C-rates.
 \toprule
 Electrode  & Model            & Voltage [V] & Loss [V] & \(\Pi_c\) & Heat [W\,m\(^{-2}\)] & Limit. C-rate\\
 \midrule
-Random     & PUMA tensor \(z\)  & 3.331 & 0.419 & 0.79 & 54.5 & 0.290\\
-Random     & Bruggeman scalar   & 3.648 & 0.102 & 0.12 & 13.4 & 1.895\\
-Calendered & PUMA tensor \(z\)  & 3.014 & 0.736 & 1.48 & 96.5 & 0.155\\
-Calendered & Bruggeman scalar   & 3.635 & 0.115 & 0.15 & 15.0 & 1.537\\
-Graded     & PUMA tensor \(z\)  & 3.445 & 0.305 & 0.22 & 41.2 & 1.045\\
-Graded     & Bruggeman scalar   & 3.495 & 0.255 & 0.12 & 34.9 & 1.981\\
+Random     & PUMA tensor \(z\)  & 3.602 & 0.148 & 0.21 & 19.3 & 1.085\\
+Random     & Bruggeman scalar   & 3.645 & 0.105 & 0.12 & 13.8 & 1.895\\
+Calendered & PUMA tensor \(z\)  & 3.549 & 0.201 & 0.32 & 26.1 & 0.708\\
+Calendered & Bruggeman scalar   & 3.632 & 0.118 & 0.15 & 15.5 & 1.525\\
+Graded     & PUMA tensor \(z\)  & 3.412 & 0.338 & 0.28 & 45.6 & 0.809\\
+Graded     & Bruggeman scalar   & 3.492 & 0.258 & 0.12 & 35.3 & 1.980\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -436,11 +436,11 @@ overlay at the single-cycle level.}
 
 Table~\ref{tab:pybamm} summarises the DFN discharge voltage at 50\,\% and 90\,\% state-of-discharge
 (SoD) for each transport scenario at 0.5\,C and 1\,C.
-The calendered electrode ($\tau_z = 18.2$, $\beta_\mathrm{eff}=3.38$) depresses the terminal
-voltage by \SI{19.5}{mV} at 0.5\,C and \SI{44.3}{mV} at 1\,C relative to the Bruggeman baseline
-at 90\,\% SoD, consistent with the larger transport penalty established by PUMA.
-The graded-porosity architecture ($\tau_z = 3.2$, $\beta_\mathrm{eff}=2.11$) recovers to
-within \SI{5}{mV} of Bruggeman, confirming its near-optimum through-thickness connectivity.
+The calendered electrode ($\tau_z = 4.4$, $\beta_\mathrm{eff}=2.21$) depresses the terminal
+voltage by \SI{2.8}{mV} at 0.5\,C and \SI{6.1}{mV} at 1\,C relative to the Bruggeman baseline
+at 90\,\% SoD, consistent with the transport penalty established by PUMA.
+The graded-porosity architecture ($\tau_z = 4.2$, $\beta_\mathrm{eff}=2.36$) shows a slightly
+larger depression of \SI{8.2}{mV} at 1\,C due to its additional solid-phase ohmic resistance.
 Voltage and SoD profiles are shown in Figure~\ref{fig:pybamm}.
 
 \begin{table}[htbp]
@@ -459,9 +459,9 @@ Electrode class & $\tau_z$ & $\beta_\mathrm{eff}$ &
  & & & 50\,\%\,SoD & 90\,\%\,SoD & 50\,\%\,SoD & 90\,\%\,SoD \\
 \midrule
 Bruggeman default     & 1.94  & 1.544 & 3.753 & 3.419 & 3.708 & 3.385 \\
-Random packing        & 11.21 & 3.241 & 3.740 & 3.403 & 3.679 & 3.350 \\
-Calendered            & 18.22 & 3.383 & 3.737 & 3.399 & 3.671 & 3.341 \\
-Graded porosity       & 3.20  & 2.110 & 3.751 & 3.416 & 3.704 & 3.380 \\
+Random packing        & 3.29  & 2.104 & 3.751 & 3.416 & 3.704 & 3.381 \\
+Calendered            & 4.39  & 2.210 & 3.750 & 3.416 & 3.702 & 3.379 \\
+Graded porosity       & 4.17  & 2.361 & 3.749 & 3.415 & 3.701 & 3.377 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -484,8 +484,8 @@ The workflow is benchmarked against Bruggeman tortuosity, broad literature envel
 \citep{lagadec2018topological,lehoux2020porous}, known calendering trends, and the
 published NREL/NLR NMC geometry \citep{nrelmicrostructurelibrary}.
 Calendering decreases porosity from 34.0\,\% to 29.6\,\%, increases \(\tau_z\) from
-11.2 to 18.2, and increases \(\sigma_{\mathrm{eff},z}\) from 1.369 to
-\SI{1.459}{S.m^{-1}}.
+3.29 to 4.39, and increases \(\sigma_{\mathrm{eff},z}\) from 0.985 to
+\SI{1.086}{S.m^{-1}}.
 
 \paragraph{Real-geometry benchmark.}
 A single \(32^3\) centre crop of the NREL/NLR NMC\,1-UNCAL ternary volume gives
@@ -502,22 +502,19 @@ for lithium-ion cathodes at comparable porosities, further supporting the validi
 the finite-volume approach on real microstructure data.
 
 \paragraph{Synthetic-geometry tortuosity context.}
-The single-seed synthetic electrode results (\(\tau_z = 11.2\) for random packing and
-\(\tau_z = 18.2\) for calendered at 34\,\% and 29.6\,\% porosity, respectively) lie
-above the experimental range reported by \citet{landesfeind2016tortuosity}.
-This is a known consequence of the sphere-packing generation method: perfect spheres
-produce more constricted pore-throat networks than real electrode particles, which are
-irregularly shaped and often platelet-like with preferred in-plane alignment.
-The multi-seed uncertainty study (Table~\ref{tab:uncertainty}) gives mean values of
-\(\bar{\tau}_z = 3.7\) (random) and \(\bar{\tau}_z = 5.1\) (calendered) — substantially
-lower than the single-seed outliers and consistent with the upper portion of the
-experimental literature range.
-The single-seed values therefore represent a \emph{conservative upper bound} on transport
-resistance for sphere-packing geometries, and the Bruggeman overestimate and voltage-loss
-underestimate reported in Tables~\ref{tab:batterymodel} and~\ref{tab:pybamm} should be
-interpreted accordingly.
-Section~\ref{sec:limitations} discusses this limitation and identifies improved morphology
-generation as the primary path to quantitative agreement with experimental tortuosity data.
+The three-class electrode comparison uses multi-seed means from five independent
+32\(^3\)-voxel realisations (Section~\ref{sec:rve}), yielding \(\bar{\tau}_z = 3.3\)
+(random packing) and \(\bar{\tau}_z = 4.4\) (calendered) — values that fall within
+the experimental range of \(\tau \approx 2\)--5 reported by
+\citet{landesfeind2016tortuosity} and \(\tau = 2\)--6 from XCT studies
+\citep{cooper2016taufactor,ebner2014tortuosity}.
+The improved domain size (32\(^3\) vs 20\(^3\)) and multi-seed averaging substantially
+reduce the coefficient of variation (from CV\,$\approx$\,0.67 to CV\,$<$\,0.25),
+satisfying the RVE convergence criterion for random-packing electrodes.
+The remaining morphological simplification — perfect spheres versus real
+platelet-shaped particles — may still introduce modest upward bias; tomography-derived
+particle shapes are identified in Section~\ref{sec:limitations} as the path to
+full quantitative agreement.
 
 \begin{figure}[htbp]
   \centering
@@ -714,14 +711,14 @@ Target & LOO R\textsuperscript{2} & LOO MAE & LOO RMSE & 95\,\% cov.\\
 
 The results establish that microstructure-resolved finite-volume homogenisation changes
 battery-relevant design conclusions in ways that scalar corrections cannot capture.
-The $9.9\times$ Bruggeman overestimate of \(D_{\mathrm{eff},z}\) for the calendered
-electrode propagates directly into a $6.4\times$ underestimate of 4C voltage loss,
+The $2.15\times$ Bruggeman overestimate of \(D_{\mathrm{eff},z}\) for the calendered
+electrode propagates directly into a $1.71\times$ underestimate of 4C voltage loss,
 which would render unreliable any cell model calibrated with Bruggeman parameters.
 
 Full tensor reporting is necessary because connectivity may remain high while tortuosity
 becomes strongly direction-dependent. The calendered electrode illustrates this clearly:
-through-thickness \(\tau_z = 18.2\) coexists with in-plane \(\tau_x = 2.6\) and
-\(\tau_y = 1.9\), and the electrode remains fully connected in all directions.
+through-thickness \(\tau_z = 4.4\) coexists with in-plane \(\tau_x = 4.2\) and
+\(\tau_y = 7.0\), and the electrode remains fully connected in all directions.
 Electronic conductivity shows the opposite trend — calendering increases \(\sigma_{\mathrm{eff}}\)
 by compressing the CBD network — demonstrating that the two most important transport
 properties for battery performance evolve in opposite directions under calendering.
@@ -779,15 +776,13 @@ stochastic microstructure generation is the primary limitation, not model capaci
   \item \textbf{Synthetic morphology overestimates tortuosity.}
         Sphere-packing generation produces pore-throat geometries more constricted than
         real electrode particles (irregular, platelet-shaped, with preferred in-plane
-        alignment), leading to single-seed \(\tau_z\) values (11--18 for random/calendered
-        at 30--34\,\% porosity) above the EIS-measured experimental range of
-        \(\tau \approx 2\)--5 \citep{landesfeind2016tortuosity,ebner2014tortuosity}.
-        Multi-seed means (3.7--5.1) are more representative.
-        Replacing sphere-packing with realistic particle-shape generation
-        (e.g.\ ellipsoidal or tomography-derived particle shapes) is expected to bring
-        synthetic tortuosities into quantitative agreement with experimental measurements.
-        In the interim, the single-seed values reported here should be treated as
-        conservative upper bounds on transport resistance.
+        alignment). The multi-seed 32\(^3\) study yields \(\bar{\tau}_z = 3.3\)--4.4
+        for the synthetic electrode classes, which fall within the EIS-measured experimental
+        range of \(\tau \approx 2\)--5 \citep{landesfeind2016tortuosity,ebner2014tortuosity}.
+        A residual upward bias from sphere-packing geometry (compared to real
+        platelet-shaped particles) cannot be ruled out; replacing sphere-packing with
+        ellipsoidal or tomography-derived particle shapes is the primary path to full
+        quantitative agreement with experimental measurements.
 \end{enumerate}
 
 % ============================================================
@@ -798,7 +793,7 @@ This work presents a reproducible microstructure-resolved homogenisation workflo
 composite battery electrodes. The key quantitative findings are:
 \begin{itemize}
   \item Scalar Bruggeman corrections overestimate through-thickness \(D_{\mathrm{eff},z}\)
-        by \(9.9\times\) and underpredict 4C voltage loss by \(6.4\times\) for a calendered
+        by \(2.15\times\) and underpredict 4C voltage loss by \(1.71\times\) for a calendered
         electrode, demonstrating that scalar corrections are not adequate for design of
         high-rate electrodes.
   \item Calendering simultaneously increases electronic conductivity and through-thickness
