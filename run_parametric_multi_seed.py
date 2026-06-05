@@ -44,13 +44,31 @@ SEED_OFFSETS = [0, 300, 600, 900, 1200]
 # Row builders (mirror the interface of run_uncertainty_rve_analysis)
 # ---------------------------------------------------------------------------
 
-def _anisotropy(values: dict) -> float:
-    finite = [float(v) for v in values.values() if math.isfinite(float(v)) and float(v) > 0]
+# A direction with connected_pore_fraction below this threshold is treated as
+# disconnected; the corresponding D_eff and tortuosity are physically meaningless
+# (PUMA produces a near-zero D_eff / astronomical tau) and must be NaN-masked.
+CONN_THRESHOLD = 0.05
+
+
+def _anisotropy(d_eff: dict, conn: dict) -> float:
+    """max/min D_eff ratio, excluding directions with near-zero connectivity."""
+    finite = [
+        float(v)
+        for k, v in d_eff.items()
+        if math.isfinite(float(v))
+        and float(v) > 0
+        and float(conn.get(k, 1.0)) >= CONN_THRESHOLD
+    ]
     return max(finite) / min(finite) if len(finite) >= 2 else math.nan
 
 
 def _result_row(case: dict, seed_offset: int, results: dict, volume: np.ndarray) -> dict:
     fracs = phase_fractions(volume)
+    conn = results["connected_pore_fraction_by_direction"]
+    conn_z = conn.get("z", 1.0)
+    # If the z-pore path is disconnected, D_eff_z and tortuosity_z are meaningless.
+    d_eff_z = results["D_eff"]["z"] if conn_z >= CONN_THRESHOLD else math.nan
+    tau_z   = results["tortuosity"]["z"] if conn_z >= CONN_THRESHOLD else math.nan
     return {
         "study": case["study"],
         "case": case["case"],
@@ -61,13 +79,13 @@ def _result_row(case: dict, seed_offset: int, results: dict, volume: np.ndarray)
         "pore_fraction_actual": fracs["pore"],
         "active_fraction_actual": fracs["active"],
         "cbd_fraction_actual": fracs["cbd"],
-        "D_eff_z_m2_s": results["D_eff"]["z"],
+        "D_eff_z_m2_s": d_eff_z,
         "kappa_eff_z_S_m": results["kappa_eff"]["z"],
         "sigma_eff_z_S_m": results["sigma_eff"]["z"],
         "lambda_eff_z_W_m_K": results["lambda_eff"]["z"],
-        "tortuosity_z": results["tortuosity"]["z"],
-        "D_eff_anisotropy": _anisotropy(results["D_eff"]),
-        "connectivity_z": results["connected_pore_fraction_by_direction"]["z"],
+        "tortuosity_z": tau_z,
+        "D_eff_anisotropy": _anisotropy(results["D_eff"], conn),
+        "connectivity_z": conn_z,
         "status": "ok",
         "error": "",
     }
