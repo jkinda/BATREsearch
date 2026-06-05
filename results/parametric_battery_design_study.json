@@ -1,0 +1,2252 @@
+{
+  "cases": [
+    {
+      "study": "porosity",
+      "case": "porosity_0.20",
+      "architecture": "uniform_random_packing",
+      "porosity_target": 0.2,
+      "active_fraction_target": 0.68,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "baseline",
+      "compression_ratio": 0.0,
+      "thickness_voxels": 18,
+      "seed": 101,
+      "pore_fraction_actual": 0.2001028806584362,
+      "active_fraction_actual": 0.6800411522633745,
+      "cbd_fraction_actual": 0.1198559670781893,
+      "connected_pore_fraction_z": 0.9940017137960583,
+      "tortuosity_z": 2.791773325717562,
+      "D_eff_z_m2_s": 1.8635735391526142e-11,
+      "D_eff_z_bruggeman_m2_s": 2.3273053028756716e-11,
+      "D_eff_z_vs_bruggeman_ratio": 0.8007430468404554,
+      "kappa_eff_z_S_m": 0.07167590535202363,
+      "kappa_eff_z_bruggeman_S_m": 0.08951174241829507,
+      "kappa_eff_z_vs_bruggeman_ratio": 0.8007430468404554,
+      "sigma_eff_z_S_m": 1.4554355669026027,
+      "lambda_eff_z_W_m_K": 1.5517492993740358,
+      "D_eff_anisotropy": 311751.93068031676,
+      "sigma_eff_anisotropy": 15.105428015987233,
+      "lambda_eff_anisotropy": 1.2722554612484698,
+      "connectivity_x": 0.0,
+      "tortuosity_x": 574245.9366319834,
+      "D_eff_x_m2_s": 9.06001168703711e-17,
+      "kappa_eff_x_S_m": 3.484619879629658e-07,
+      "sigma_eff_x_S_m": 0.16911047136312818,
+      "lambda_eff_x_W_m_K": 1.2196837401281795,
+      "connectivity_y": 0.9940017137960583,
+      "tortuosity_y": 1.8419964084226916,
+      "D_eff_y_m2_s": 2.8244761354200528e-11,
+      "kappa_eff_y_S_m": 0.10863369751615588,
+      "sigma_eff_y_S_m": 2.554486051925403,
+      "lambda_eff_y_W_m_K": 1.534910418450687,
+      "connectivity_z": 0.9940017137960583
+    },
+    {
+      "study": "porosity",
+      "case": "porosity_0.30",
+      "architecture": "uniform_random_packing",
+      "porosity_target": 0.3,
+      "active_fraction_target": 0.58,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "baseline",
+      "compression_ratio": 0.0,
+      "thickness_voxels": 18,
+      "seed": 102,
+      "pore_fraction_actual": 0.3000685871056241,
+      "active_fraction_actual": 0.5799039780521262,
+      "cbd_fraction_actual": 0.12002743484224966,
+      "connected_pore_fraction_z": 0.96,
+      "tortuosity_z": 1.7313641398894484,
+      "D_eff_z_m2_s": 4.506148120432013e-11,
+      "D_eff_z_bruggeman_m2_s": 4.273701133767599e-11,
+      "D_eff_z_vs_bruggeman_ratio": 1.0543900893836005,
+      "kappa_eff_z_S_m": 0.17331338924738512,
+      "kappa_eff_z_bruggeman_S_m": 0.16437312052952305,
+      "kappa_eff_z_vs_bruggeman_ratio": 1.0543900893836005,
+      "sigma_eff_z_S_m": 0.583423448660986,
+      "lambda_eff_z_W_m_K": 1.3495902056706455,
+      "D_eff_anisotropy": 503197.10156748426,
+      "sigma_eff_anisotropy": 3.8959503692856354,
+      "lambda_eff_anisotropy": 1.0836106781208217,
+      "connectivity_x": 0.9588571428571429,
+      "tortuosity_x": 3.3294764045480583,
+      "D_eff_x_m2_s": 2.3432462996551067e-11,
+      "kappa_eff_x_S_m": 0.09012485767904257,
+      "sigma_eff_x_S_m": 0.190254119046456,
+      "lambda_eff_x_W_m_K": 1.3203274126877895,
+      "connectivity_y": 0.0,
+      "tortuosity_y": 871217.4169502507,
+      "D_eff_y_m2_s": 8.955035922097197e-17,
+      "kappa_eff_y_S_m": 3.444244585421999e-07,
+      "sigma_eff_y_S_m": 0.7412206053571535,
+      "lambda_eff_y_W_m_K": 1.2454567243754746,
+      "connectivity_z": 0.96
+    },
+    {
+      "study": "porosity",
+      "case": "porosity_0.40",
+      "architecture": "uniform_random_packing",
+      "porosity_target": 0.4,
+      "active_fraction_target": 0.48,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "baseline",
+      "compression_ratio": 0.0,
+      "thickness_voxels": 18,
+      "seed": 103,
+      "pore_fraction_actual": 0.40003429355281206,
+      "active_fraction_actual": 0.4799382716049383,
+      "cbd_fraction_actual": 0.12002743484224966,
+      "connected_pore_fraction_z": 0.9639948564080583,
+      "tortuosity_z": 1.6492457350293162,
+      "D_eff_z_m2_s": 6.306453557200336e-11,
+      "D_eff_z_bruggeman_m2_s": 6.578383428020417e-11,
+      "D_eff_z_vs_bruggeman_ratio": 0.9586631162814553,
+      "kappa_eff_z_S_m": 0.24255590604616678,
+      "kappa_eff_z_bruggeman_S_m": 0.25301474723155454,
+      "kappa_eff_z_vs_bruggeman_ratio": 0.9586631162814553,
+      "sigma_eff_z_S_m": 1.170194725977328,
+      "lambda_eff_z_W_m_K": 1.2274709874422765,
+      "D_eff_anisotropy": 2.798378693469347,
+      "sigma_eff_anisotropy": 2.0762050488541557,
+      "lambda_eff_anisotropy": 1.1321102155333365,
+      "connectivity_x": 1.0,
+      "tortuosity_x": 4.61521412520123,
+      "D_eff_x_m2_s": 2.2536097676550638e-11,
+      "kappa_eff_x_S_m": 0.086677298755964,
+      "sigma_eff_x_S_m": 0.563621944096105,
+      "lambda_eff_x_W_m_K": 1.1046045527887585,
+      "connectivity_y": 1.0,
+      "tortuosity_y": 1.8500817720177174,
+      "D_eff_y_m2_s": 5.6218550929399176e-11,
+      "kappa_eff_y_S_m": 0.21622519588230454,
+      "sigma_eff_y_S_m": 1.1412181456807948,
+      "lambda_eff_y_W_m_K": 1.0842327633833917,
+      "connectivity_z": 0.9639948564080583
+    },
+    {
+      "study": "porosity",
+      "case": "porosity_0.50",
+      "architecture": "uniform_random_packing",
+      "porosity_target": 0.5,
+      "active_fraction_target": 0.38,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "baseline",
+      "compression_ratio": 0.0,
+      "thickness_voxels": 18,
+      "seed": 104,
+      "pore_fraction_actual": 0.5,
+      "active_fraction_actual": 0.37997256515775035,
+      "cbd_fraction_actual": 0.12002743484224966,
+      "connected_pore_fraction_z": 1.0,
+      "tortuosity_z": 1.3718870800937433,
+      "D_eff_z_m2_s": 9.475998563315931e-11,
+      "D_eff_z_bruggeman_m2_s": 9.192388155425118e-11,
+      "D_eff_z_vs_bruggeman_ratio": 1.0308527450207194,
+      "kappa_eff_z_S_m": 0.3644614832044589,
+      "kappa_eff_z_bruggeman_S_m": 0.3535533905932738,
+      "kappa_eff_z_vs_bruggeman_ratio": 1.0308527450207194,
+      "sigma_eff_z_S_m": 1.0897711931349146,
+      "lambda_eff_z_W_m_K": 1.058299096994139,
+      "D_eff_anisotropy": 2.6112123311152438,
+      "sigma_eff_anisotropy": 8.785224792637901,
+      "lambda_eff_anisotropy": 1.1743925291571256,
+      "connectivity_x": 1.0,
+      "tortuosity_x": 3.5822884604384684,
+      "D_eff_x_m2_s": 3.628965155533235e-11,
+      "kappa_eff_x_S_m": 0.13957558290512442,
+      "sigma_eff_x_S_m": 0.12404590876811175,
+      "lambda_eff_x_W_m_K": 0.9345711166773043,
+      "connectivity_y": 1.0,
+      "tortuosity_y": 1.5420865040296665,
+      "D_eff_y_m2_s": 8.43013667912232e-11,
+      "kappa_eff_y_S_m": 0.3242360261200892,
+      "sigma_eff_y_S_m": 0.864842091926855,
+      "lambda_eff_y_W_m_K": 0.9011459718274025,
+      "connectivity_z": 1.0
+    },
+    {
+      "study": "cbd_loading",
+      "case": "cbd_0.06",
+      "architecture": "uniform_random_packing",
+      "porosity_target": 0.34,
+      "active_fraction_target": 0.5999999999999999,
+      "cbd_fraction_target": 0.06,
+      "particle_size_distribution": "baseline",
+      "compression_ratio": 0.0,
+      "thickness_voxels": 18,
+      "seed": 105,
+      "pore_fraction_actual": 0.34002057613168724,
+      "active_fraction_actual": 0.5999657064471879,
+      "cbd_fraction_actual": 0.06001371742112483,
+      "connected_pore_fraction_z": 0.9969742813918305,
+      "tortuosity_z": 1.274454323137715,
+      "D_eff_z_m2_s": 6.93672171605053e-11,
+      "D_eff_z_bruggeman_m2_s": 5.1550293980153075e-11,
+      "D_eff_z_vs_bruggeman_ratio": 1.3456221449912926,
+      "kappa_eff_z_S_m": 0.26679698907886656,
+      "kappa_eff_z_bruggeman_S_m": 0.19827036146212723,
+      "kappa_eff_z_vs_bruggeman_ratio": 1.3456221449912926,
+      "sigma_eff_z_S_m": 0.08051120536061035,
+      "lambda_eff_z_W_m_K": 1.4807150674347698,
+      "D_eff_anisotropy": 451239.0407636619,
+      "sigma_eff_anisotropy": 1.5262152696367692,
+      "lambda_eff_anisotropy": 1.1377544780991622,
+      "connectivity_x": 0.9969742813918305,
+      "tortuosity_x": 4.343986019482636,
+      "D_eff_x_m2_s": 2.0351204952719358e-11,
+      "kappa_eff_x_S_m": 0.07827386520276677,
+      "sigma_eff_x_S_m": 0.05957633322238734,
+      "lambda_eff_x_W_m_K": 1.3014363783551872,
+      "connectivity_y": 0.0,
+      "tortuosity_y": 575083.5462697644,
+      "D_eff_y_m2_s": 1.5372609835157557e-16,
+      "kappa_eff_y_S_m": 5.912542244291369e-07,
+      "sigma_eff_y_S_m": 0.052752194898280355,
+      "lambda_eff_y_W_m_K": 1.3107305462928498,
+      "connectivity_z": 0.9969742813918305
+    },
+    {
+      "study": "cbd_loading",
+      "case": "cbd_0.12",
+      "architecture": "uniform_random_packing",
+      "porosity_target": 0.34,
+      "active_fraction_target": 0.5399999999999999,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "baseline",
+      "compression_ratio": 0.0,
+      "thickness_voxels": 18,
+      "seed": 106,
+      "pore_fraction_actual": 0.34002057613168724,
+      "active_fraction_actual": 0.5399519890260631,
+      "cbd_fraction_actual": 0.12002743484224966,
+      "connected_pore_fraction_z": 1.0,
+      "tortuosity_z": 3.2159005075722082,
+      "D_eff_z_m2_s": 2.7490076134531555e-11,
+      "D_eff_z_bruggeman_m2_s": 5.1550293980153075e-11,
+      "D_eff_z_vs_bruggeman_ratio": 0.5332671069754765,
+      "kappa_eff_z_S_m": 0.1057310620558906,
+      "kappa_eff_z_bruggeman_S_m": 0.19827036146212723,
+      "kappa_eff_z_vs_bruggeman_ratio": 0.5332671069754765,
+      "sigma_eff_z_S_m": 0.1474045405660664,
+      "lambda_eff_z_W_m_K": 1.2218612934745299,
+      "D_eff_anisotropy": 1.2297469798880956,
+      "sigma_eff_anisotropy": 3.9473495514591295,
+      "lambda_eff_anisotropy": 1.0171027861647042,
+      "connectivity_x": 1.0,
+      "tortuosity_x": 2.8991826538282814,
+      "D_eff_x_m2_s": 3.049319768711438e-11,
+      "kappa_eff_x_S_m": 0.11728152956582454,
+      "sigma_eff_x_S_m": 0.5818572470865012,
+      "lambda_eff_x_W_m_K": 1.201794537037563,
+      "connectivity_y": 1.0,
+      "tortuosity_y": 2.6150912018217345,
+      "D_eff_y_m2_s": 3.380583810333399e-11,
+      "kappa_eff_y_S_m": 0.1300224542435923,
+      "sigma_eff_y_S_m": 0.18599088242198897,
+      "lambda_eff_y_W_m_K": 1.222348572018426,
+      "connectivity_z": 1.0
+    },
+    {
+      "study": "cbd_loading",
+      "case": "cbd_0.18",
+      "architecture": "uniform_random_packing",
+      "porosity_target": 0.34,
+      "active_fraction_target": 0.4799999999999999,
+      "cbd_fraction_target": 0.18,
+      "particle_size_distribution": "baseline",
+      "compression_ratio": 0.0,
+      "thickness_voxels": 18,
+      "seed": 107,
+      "pore_fraction_actual": 0.34002057613168724,
+      "active_fraction_actual": 0.4799382716049383,
+      "cbd_fraction_actual": 0.1800411522633745,
+      "connected_pore_fraction_z": 1.0,
+      "tortuosity_z": 2.7709020564393247,
+      "D_eff_z_m2_s": 3.1904898835667135e-11,
+      "D_eff_z_bruggeman_m2_s": 5.1550293980153075e-11,
+      "D_eff_z_vs_bruggeman_ratio": 0.618908184072637,
+      "kappa_eff_z_S_m": 0.12271114936795052,
+      "kappa_eff_z_bruggeman_S_m": 0.19827036146212723,
+      "kappa_eff_z_vs_bruggeman_ratio": 0.618908184072637,
+      "sigma_eff_z_S_m": 2.400015702666891,
+      "lambda_eff_z_W_m_K": 1.0812418393350174,
+      "D_eff_anisotropy": 1.5080054848496591,
+      "sigma_eff_anisotropy": 1.4072509539207376,
+      "lambda_eff_anisotropy": 1.1831188114219042,
+      "connectivity_x": 1.0,
+      "tortuosity_x": 3.4023288342423945,
+      "D_eff_x_m2_s": 2.5983775849204217e-11,
+      "kappa_eff_x_S_m": 0.09993759942001623,
+      "sigma_eff_x_S_m": 3.2869954447940706,
+      "lambda_eff_x_W_m_K": 1.0113376640031029,
+      "connectivity_y": 1.0,
+      "tortuosity_y": 2.256178023504729,
+      "D_eff_y_m2_s": 3.918367649770407e-11,
+      "kappa_eff_y_S_m": 0.15070644806809258,
+      "sigma_eff_y_S_m": 3.377424387002732,
+      "lambda_eff_y_W_m_K": 1.1965326149815563,
+      "connectivity_z": 1.0
+    },
+    {
+      "study": "cbd_loading",
+      "case": "cbd_0.24",
+      "architecture": "uniform_random_packing",
+      "porosity_target": 0.34,
+      "active_fraction_target": 0.41999999999999993,
+      "cbd_fraction_target": 0.24,
+      "particle_size_distribution": "baseline",
+      "compression_ratio": 0.0,
+      "thickness_voxels": 18,
+      "seed": 108,
+      "pore_fraction_actual": 0.34002057613168724,
+      "active_fraction_actual": 0.4200960219478738,
+      "cbd_fraction_actual": 0.23988340192043897,
+      "connected_pore_fraction_z": 1.0,
+      "tortuosity_z": 1.1471472753301732,
+      "D_eff_z_m2_s": 7.706538793704037e-11,
+      "D_eff_z_bruggeman_m2_s": 5.1550293980153075e-11,
+      "D_eff_z_vs_bruggeman_ratio": 1.4949553530521211,
+      "kappa_eff_z_S_m": 0.2964053382193861,
+      "kappa_eff_z_bruggeman_S_m": 0.19827036146212723,
+      "kappa_eff_z_vs_bruggeman_ratio": 1.4949553530521211,
+      "sigma_eff_z_S_m": 16.921869149003413,
+      "lambda_eff_z_W_m_K": 1.174311194992401,
+      "D_eff_anisotropy": 297576.18530681543,
+      "sigma_eff_anisotropy": 4.79503940473127,
+      "lambda_eff_anisotropy": 1.4635592653904452,
+      "connectivity_x": 0.0,
+      "tortuosity_x": 341363.71017786005,
+      "D_eff_x_m2_s": 2.589770006547474e-16,
+      "kappa_eff_x_S_m": 9.96065387133644e-07,
+      "sigma_eff_x_S_m": 3.5290365147586877,
+      "lambda_eff_x_W_m_K": 0.8023666842620963,
+      "connectivity_y": 0.9455370650529501,
+      "tortuosity_y": 2.4605795741236656,
+      "D_eff_y_m2_s": 3.592866929561675e-11,
+      "kappa_eff_y_S_m": 0.13818718959852597,
+      "sigma_eff_y_S_m": 7.822988498710506,
+      "lambda_eff_y_W_m_K": 1.0576614097383277,
+      "connectivity_z": 1.0
+    },
+    {
+      "study": "particle_size_distribution",
+      "case": "psd_fine",
+      "architecture": "uniform_random_packing",
+      "porosity_target": 0.34,
+      "active_fraction_target": 0.54,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "fine",
+      "radius_min": 1.6,
+      "radius_max": 3.4,
+      "particle_count": 95,
+      "compression_ratio": 0.0,
+      "thickness_voxels": 18,
+      "seed": 109,
+      "pore_fraction_actual": 0.34002057613168724,
+      "active_fraction_actual": 0.5399519890260631,
+      "cbd_fraction_actual": 0.12002743484224966,
+      "connected_pore_fraction_z": 1.0,
+      "tortuosity_z": 2.470126786405033,
+      "D_eff_z_m2_s": 3.578980248333804e-11,
+      "D_eff_z_bruggeman_m2_s": 5.1550293980153075e-11,
+      "D_eff_z_vs_bruggeman_ratio": 0.6942696097352453,
+      "kappa_eff_z_S_m": 0.1376530864743771,
+      "kappa_eff_z_bruggeman_S_m": 0.19827036146212723,
+      "kappa_eff_z_vs_bruggeman_ratio": 0.6942696097352453,
+      "sigma_eff_z_S_m": 0.5575756048018619,
+      "lambda_eff_z_W_m_K": 1.2854691766219726,
+      "D_eff_anisotropy": 1.2699421170584826,
+      "sigma_eff_anisotropy": 9.31416589812263,
+      "lambda_eff_anisotropy": 1.0733200117347488,
+      "connectivity_x": 0.9924357034795764,
+      "tortuosity_x": 3.136918040530074,
+      "D_eff_x_m2_s": 2.8182231302192392e-11,
+      "kappa_eff_x_S_m": 0.1083931973161246,
+      "sigma_eff_x_S_m": 1.3553087768349252,
+      "lambda_eff_x_W_m_K": 1.2176262755140985,
+      "connectivity_y": 1.0,
+      "tortuosity_y": 3.081533609107401,
+      "D_eff_y_m2_s": 2.8688750800237494e-11,
+      "kappa_eff_y_S_m": 0.11034134923168268,
+      "sigma_eff_y_S_m": 0.14551048281286275,
+      "lambda_eff_y_W_m_K": 1.1976569546526377,
+      "connectivity_z": 1.0
+    },
+    {
+      "study": "particle_size_distribution",
+      "case": "psd_baseline",
+      "architecture": "uniform_random_packing",
+      "porosity_target": 0.34,
+      "active_fraction_target": 0.54,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "baseline",
+      "radius_min": 2.2,
+      "radius_max": 5.2,
+      "particle_count": 55,
+      "compression_ratio": 0.0,
+      "thickness_voxels": 18,
+      "seed": 110,
+      "pore_fraction_actual": 0.34002057613168724,
+      "active_fraction_actual": 0.5399519890260631,
+      "cbd_fraction_actual": 0.12002743484224966,
+      "connected_pore_fraction_z": 1.0,
+      "tortuosity_z": 2.830765097812819,
+      "D_eff_z_m2_s": 3.123019633898439e-11,
+      "D_eff_z_bruggeman_m2_s": 5.1550293980153075e-11,
+      "D_eff_z_vs_bruggeman_ratio": 0.6058199464586574,
+      "kappa_eff_z_S_m": 0.12011613976532456,
+      "kappa_eff_z_bruggeman_S_m": 0.19827036146212723,
+      "kappa_eff_z_vs_bruggeman_ratio": 0.6058199464586573,
+      "sigma_eff_z_S_m": 1.069509581357992,
+      "lambda_eff_z_W_m_K": 1.1437883581230486,
+      "D_eff_anisotropy": 2.153734308205622,
+      "sigma_eff_anisotropy": 1.2743759914241213,
+      "lambda_eff_anisotropy": 1.1022692701663888,
+      "connectivity_x": 1.0,
+      "tortuosity_x": 1.614185316234202,
+      "D_eff_x_m2_s": 5.4767782177874774e-11,
+      "kappa_eff_x_S_m": 0.21064531606874914,
+      "sigma_eff_x_S_m": 0.8403492272037062,
+      "lambda_eff_x_W_m_K": 1.260762758733105,
+      "connectivity_y": 1.0,
+      "tortuosity_y": 3.4765262953753417,
+      "D_eff_y_m2_s": 2.5429219365272778e-11,
+      "kappa_eff_y_S_m": 0.09780468986643377,
+      "sigma_eff_y_S_m": 0.839241784650078,
+      "lambda_eff_y_W_m_K": 1.228804317326849,
+      "connectivity_z": 1.0
+    },
+    {
+      "study": "particle_size_distribution",
+      "case": "psd_coarse",
+      "architecture": "uniform_random_packing",
+      "porosity_target": 0.34,
+      "active_fraction_target": 0.54,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "coarse",
+      "radius_min": 3.8,
+      "radius_max": 7.0,
+      "particle_count": 28,
+      "compression_ratio": 0.0,
+      "thickness_voxels": 18,
+      "seed": 111,
+      "pore_fraction_actual": 0.34002057613168724,
+      "active_fraction_actual": 0.5399519890260631,
+      "cbd_fraction_actual": 0.12002743484224966,
+      "connected_pore_fraction_z": 0.0,
+      "tortuosity_z": 5187945.949851509,
+      "D_eff_z_m2_s": 1.704053023080725e-17,
+      "D_eff_z_bruggeman_m2_s": 5.1550293980153075e-11,
+      "D_eff_z_vs_bruggeman_ratio": 3.305612619273883e-07,
+      "kappa_eff_z_S_m": 6.554050088772019e-08,
+      "kappa_eff_z_bruggeman_S_m": 0.19827036146212723,
+      "kappa_eff_z_vs_bruggeman_ratio": 3.305612619273883e-07,
+      "sigma_eff_z_S_m": 0.434210197705222,
+      "lambda_eff_z_W_m_K": 1.1023464350735994,
+      "D_eff_anisotropy": 3240150.0037794295,
+      "sigma_eff_anisotropy": 1.96728672811858,
+      "lambda_eff_anisotropy": 1.1931155180894915,
+      "connectivity_x": 1.0,
+      "tortuosity_x": 1.6011437568631388,
+      "D_eff_x_m2_s": 5.521387409175359e-11,
+      "kappa_eff_x_S_m": 0.2123610541990523,
+      "sigma_eff_x_S_m": 0.4329773911737044,
+      "lambda_eff_x_W_m_K": 1.2713018318452336,
+      "connectivity_y": 1.0,
+      "tortuosity_y": 1.7959262396341877,
+      "D_eff_y_m2_s": 4.9225490358805587e-11,
+      "kappa_eff_y_S_m": 0.18932880907232918,
+      "sigma_eff_y_S_m": 0.22071525797384914,
+      "lambda_eff_y_W_m_K": 1.3152266379969415,
+      "connectivity_z": 0.0
+    },
+    {
+      "study": "particle_size_distribution",
+      "case": "psd_bimodal",
+      "architecture": "uniform_random_packing",
+      "porosity_target": 0.34,
+      "active_fraction_target": 0.54,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "bimodal",
+      "radius_min": 1.6,
+      "radius_max": 6.8,
+      "particle_count": 70,
+      "compression_ratio": 0.0,
+      "thickness_voxels": 18,
+      "seed": 112,
+      "pore_fraction_actual": 0.34002057613168724,
+      "active_fraction_actual": 0.5399519890260631,
+      "cbd_fraction_actual": 0.12002743484224966,
+      "connected_pore_fraction_z": 1.0,
+      "tortuosity_z": 1.544947831931793,
+      "D_eff_z_m2_s": 5.7222223279667104e-11,
+      "D_eff_z_bruggeman_m2_s": 5.1550293980153075e-11,
+      "D_eff_z_vs_bruggeman_ratio": 1.1100270990054437,
+      "kappa_eff_z_S_m": 0.2200854741525658,
+      "kappa_eff_z_bruggeman_S_m": 0.19827036146212723,
+      "kappa_eff_z_vs_bruggeman_ratio": 1.1100270990054437,
+      "sigma_eff_z_S_m": 0.29487511446929837,
+      "lambda_eff_z_W_m_K": 1.3286720483778296,
+      "D_eff_anisotropy": 716841.9310683347,
+      "sigma_eff_anisotropy": 5.0930678755834595,
+      "lambda_eff_anisotropy": 1.212415928110222,
+      "connectivity_x": 0.0,
+      "tortuosity_x": 1107483.3872418236,
+      "D_eff_x_m2_s": 7.982544100675977e-17,
+      "kappa_eff_x_S_m": 3.0702092694907604e-07,
+      "sigma_eff_x_S_m": 0.12236721770756612,
+      "lambda_eff_x_W_m_K": 1.0958879849498633,
+      "connectivity_y": 1.0,
+      "tortuosity_y": 2.156189113501685,
+      "D_eff_y_m2_s": 4.1000740260054e-11,
+      "kappa_eff_y_S_m": 0.15769515484636154,
+      "sigma_eff_y_S_m": 0.6232245455309324,
+      "lambda_eff_y_W_m_K": 1.3105905141248342,
+      "connectivity_z": 1.0
+    },
+    {
+      "study": "calendering",
+      "case": "compression_0.00",
+      "architecture": "uniform_random_packing",
+      "porosity_target": 0.34,
+      "active_fraction_target": 0.54,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "baseline",
+      "compression_ratio": 0.0,
+      "thickness_voxels": 18,
+      "seed": 113,
+      "pore_fraction_actual": 0.34002057613168724,
+      "active_fraction_actual": 0.5399519890260631,
+      "cbd_fraction_actual": 0.12002743484224966,
+      "connected_pore_fraction_z": 0.0,
+      "tortuosity_z": 411432.50437575707,
+      "D_eff_z_m2_s": 2.1487206006820253e-16,
+      "D_eff_z_bruggeman_m2_s": 5.1550293980153075e-11,
+      "D_eff_z_vs_bruggeman_ratio": 4.168202418999366e-06,
+      "kappa_eff_z_S_m": 8.264310002623175e-07,
+      "kappa_eff_z_bruggeman_S_m": 0.19827036146212723,
+      "kappa_eff_z_vs_bruggeman_ratio": 4.168202418999366e-06,
+      "sigma_eff_z_S_m": 0.09826096670704573,
+      "lambda_eff_z_W_m_K": 1.2466521760504512,
+      "D_eff_anisotropy": 313134.35416830657,
+      "sigma_eff_anisotropy": 7.2505164351158875,
+      "lambda_eff_anisotropy": 1.1822256268873594,
+      "connectivity_x": 1.0,
+      "tortuosity_x": 1.3139168503837053,
+      "D_eff_x_m2_s": 6.728382375827018e-11,
+      "kappa_eff_x_S_m": 0.2587839375318084,
+      "sigma_eff_x_S_m": 0.7124427540398102,
+      "lambda_eff_x_W_m_K": 1.332494094191199,
+      "connectivity_y": 0.0,
+      "tortuosity_y": 170892.31342844106,
+      "D_eff_y_m2_s": 5.173161274527263e-16,
+      "kappa_eff_y_S_m": 1.989677413279717e-06,
+      "sigma_eff_y_S_m": 0.15906641277424122,
+      "lambda_eff_y_W_m_K": 1.1271064202012573,
+      "connectivity_z": 0.0
+    },
+    {
+      "study": "calendering",
+      "case": "compression_0.15",
+      "architecture": "calendered",
+      "porosity_target": 0.34,
+      "active_fraction_target": 0.54,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "baseline",
+      "compression_ratio": 0.15,
+      "thickness_voxels": 18,
+      "seed": 114,
+      "pore_fraction_actual": 0.3088134430727023,
+      "active_fraction_actual": 0.5637860082304527,
+      "cbd_fraction_actual": 0.127400548696845,
+      "connected_pore_fraction_z": 1.0,
+      "tortuosity_z": 1.9123351573423306,
+      "D_eff_z_m2_s": 4.198610002573386e-11,
+      "D_eff_z_bruggeman_m2_s": 4.4618775164004364e-11,
+      "D_eff_z_vs_bruggeman_ratio": 0.9409962481355969,
+      "kappa_eff_z_S_m": 0.1614850000989764,
+      "kappa_eff_z_bruggeman_S_m": 0.1716106737077091,
+      "kappa_eff_z_vs_bruggeman_ratio": 0.9409962481355969,
+      "sigma_eff_z_S_m": 0.2428588252892814,
+      "lambda_eff_z_W_m_K": 1.2412476475244996,
+      "D_eff_anisotropy": 137665.0298177969,
+      "sigma_eff_anisotropy": 12.658768384103851,
+      "lambda_eff_anisotropy": 1.0714129326889057,
+      "connectivity_x": 0.0,
+      "tortuosity_x": 263261.6764571532,
+      "D_eff_x_m2_s": 3.0498740370959506e-16,
+      "kappa_eff_x_S_m": 1.173028475806135e-06,
+      "sigma_eff_x_S_m": 0.16782913539847127,
+      "lambda_eff_x_W_m_K": 1.2677641999769418,
+      "connectivity_y": 1.0,
+      "tortuosity_y": 2.492837332990158,
+      "D_eff_y_m2_s": 3.220887866862655e-11,
+      "kappa_eff_y_S_m": 0.12388030257164058,
+      "sigma_eff_y_S_m": 2.1245101531136528,
+      "lambda_eff_y_W_m_K": 1.183263857750211,
+      "connectivity_z": 1.0
+    },
+    {
+      "study": "calendering",
+      "case": "compression_0.30",
+      "architecture": "calendered",
+      "porosity_target": 0.34,
+      "active_fraction_target": 0.54,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "baseline",
+      "compression_ratio": 0.3,
+      "thickness_voxels": 18,
+      "seed": 115,
+      "pore_fraction_actual": 0.2800068587105624,
+      "active_fraction_actual": 0.585562414266118,
+      "cbd_fraction_actual": 0.13443072702331962,
+      "connected_pore_fraction_z": 0.9987752602571953,
+      "tortuosity_z": 5.682669648934356,
+      "D_eff_z_m2_s": 1.2811193991964393e-11,
+      "D_eff_z_bruggeman_m2_s": 3.852355452028032e-11,
+      "D_eff_z_vs_bruggeman_ratio": 0.3325548265599446,
+      "kappa_eff_z_S_m": 0.0492738230460169,
+      "kappa_eff_z_bruggeman_S_m": 0.14816751738569356,
+      "kappa_eff_z_vs_bruggeman_ratio": 0.3325548265599446,
+      "sigma_eff_z_S_m": 1.563167726072885,
+      "lambda_eff_z_W_m_K": 1.2698338259909066,
+      "D_eff_anisotropy": 2.449494745460825,
+      "sigma_eff_anisotropy": 4.155426733336431,
+      "lambda_eff_anisotropy": 1.1080440334407449,
+      "connectivity_x": 0.9987752602571953,
+      "tortuosity_x": 2.3199354313639367,
+      "D_eff_x_m2_s": 3.138095236639607e-11,
+      "kappa_eff_x_S_m": 0.12069597063998491,
+      "sigma_eff_x_S_m": 1.417718334329701,
+      "lambda_eff_x_W_m_K": 1.3345951932856523,
+      "connectivity_y": 0.9987752602571953,
+      "tortuosity_y": 4.3318790943539,
+      "D_eff_y_m2_s": 1.680605152614598e-11,
+      "kappa_eff_y_S_m": 0.06463865971594608,
+      "sigma_eff_y_S_m": 0.37617501796687985,
+      "lambda_eff_y_W_m_K": 1.2044604302785795,
+      "connectivity_z": 0.9987752602571953
+    },
+    {
+      "study": "calendering",
+      "case": "compression_0.45",
+      "architecture": "calendered",
+      "porosity_target": 0.34,
+      "active_fraction_target": 0.54,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "baseline",
+      "compression_ratio": 0.45,
+      "thickness_voxels": 18,
+      "seed": 116,
+      "pore_fraction_actual": 0.25171467764060357,
+      "active_fraction_actual": 0.6093964334705075,
+      "cbd_fraction_actual": 0.1388888888888889,
+      "connected_pore_fraction_z": 0.9925068119891008,
+      "tortuosity_z": 4.46842336690173,
+      "D_eff_z_m2_s": 1.464628814523792e-11,
+      "D_eff_z_bruggeman_m2_s": 3.2834934809506344e-11,
+      "D_eff_z_vs_bruggeman_ratio": 0.44605808509166095,
+      "kappa_eff_z_S_m": 0.05633187748168432,
+      "kappa_eff_z_bruggeman_S_m": 0.12628821080579364,
+      "kappa_eff_z_vs_bruggeman_ratio": 0.446058085091661,
+      "sigma_eff_z_S_m": 0.6118297470153828,
+      "lambda_eff_z_W_m_K": 1.215669606466029,
+      "D_eff_anisotropy": 1.99368107984921,
+      "sigma_eff_anisotropy": 1.3994069776610976,
+      "lambda_eff_anisotropy": 1.0853902858768463,
+      "connectivity_x": 0.9182561307901907,
+      "tortuosity_x": 5.873177099310179,
+      "D_eff_x_m2_s": 1.1143170907317561e-11,
+      "kappa_eff_x_S_m": 0.04285834964352908,
+      "sigma_eff_x_S_m": 0.49695389438209553,
+      "lambda_eff_x_W_m_K": 1.3194759816939565,
+      "connectivity_y": 0.9713896457765667,
+      "tortuosity_y": 2.9458959904230975,
+      "D_eff_y_m2_s": 2.2215929007445176e-11,
+      "kappa_eff_y_S_m": 0.08544588079786607,
+      "sigma_eff_y_S_m": 0.6954407473741606,
+      "lambda_eff_y_W_m_K": 1.2804245153702833,
+      "connectivity_z": 0.9925068119891008
+    },
+    {
+      "study": "electrode_thickness",
+      "case": "thickness_12",
+      "architecture": "uniform_random_packing",
+      "porosity_target": 0.34,
+      "active_fraction_target": 0.54,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "baseline",
+      "compression_ratio": 0.0,
+      "thickness_voxels": 12,
+      "seed": 117,
+      "pore_fraction_actual": 0.34002057613168724,
+      "active_fraction_actual": 0.539866255144033,
+      "cbd_fraction_actual": 0.12011316872427984,
+      "connected_pore_fraction_z": 1.0,
+      "tortuosity_z": 2.2396450004366812,
+      "D_eff_z_m2_s": 3.947292976208354e-11,
+      "D_eff_z_bruggeman_m2_s": 5.1550293980153075e-11,
+      "D_eff_z_vs_bruggeman_ratio": 0.7657168701555934,
+      "kappa_eff_z_S_m": 0.15181896062339822,
+      "kappa_eff_z_bruggeman_S_m": 0.19827036146212723,
+      "kappa_eff_z_vs_bruggeman_ratio": 0.7657168701555933,
+      "sigma_eff_z_S_m": 0.12748126900274417,
+      "lambda_eff_z_W_m_K": 1.1556437859984652,
+      "D_eff_anisotropy": 2.831402042994409,
+      "sigma_eff_anisotropy": 7.592811058046044,
+      "lambda_eff_anisotropy": 1.087433041975276,
+      "connectivity_x": 0.9969742813918305,
+      "tortuosity_x": 6.341335429818633,
+      "D_eff_x_m2_s": 1.3941124984263311e-11,
+      "kappa_eff_x_S_m": 0.053619711477935816,
+      "sigma_eff_x_S_m": 0.8498712107522233,
+      "lambda_eff_x_W_m_K": 1.2127049567747246,
+      "connectivity_y": 0.9969742813918305,
+      "tortuosity_y": 4.10316592836474,
+      "D_eff_y_m2_s": 2.1545643373352782e-11,
+      "kappa_eff_y_S_m": 0.08286785912827993,
+      "sigma_eff_y_S_m": 0.11193103637836757,
+      "lambda_eff_y_W_m_K": 1.2566852376481359,
+      "connectivity_z": 1.0
+    },
+    {
+      "study": "electrode_thickness",
+      "case": "thickness_18",
+      "architecture": "uniform_random_packing",
+      "porosity_target": 0.34,
+      "active_fraction_target": 0.54,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "baseline",
+      "compression_ratio": 0.0,
+      "thickness_voxels": 18,
+      "seed": 118,
+      "pore_fraction_actual": 0.34002057613168724,
+      "active_fraction_actual": 0.5399519890260631,
+      "cbd_fraction_actual": 0.12002743484224966,
+      "connected_pore_fraction_z": 1.0,
+      "tortuosity_z": 1.7882258890658032,
+      "D_eff_z_m2_s": 4.943746219915371e-11,
+      "D_eff_z_bruggeman_m2_s": 5.1550293980153075e-11,
+      "D_eff_z_vs_bruggeman_ratio": 0.9590141662079986,
+      "kappa_eff_z_S_m": 0.19014408538136043,
+      "kappa_eff_z_bruggeman_S_m": 0.19827036146212723,
+      "kappa_eff_z_vs_bruggeman_ratio": 0.9590141662079985,
+      "sigma_eff_z_S_m": 1.491869842504547,
+      "lambda_eff_z_W_m_K": 1.3190969997606534,
+      "D_eff_anisotropy": 1290832.2245480411,
+      "sigma_eff_anisotropy": 2.114850287791463,
+      "lambda_eff_anisotropy": 1.2904225753318646,
+      "connectivity_x": 0.0,
+      "tortuosity_x": 1571398.1512465752,
+      "D_eff_x_m2_s": 5.625903894828153e-17,
+      "kappa_eff_x_S_m": 2.1638091903185207e-07,
+      "sigma_eff_x_S_m": 1.7365969022856746,
+      "lambda_eff_x_W_m_K": 1.050288668197006,
+      "connectivity_y": 1.0,
+      "tortuosity_y": 1.217352744503081,
+      "D_eff_y_m2_s": 7.262098039654514e-11,
+      "kappa_eff_y_S_m": 0.2793114630636352,
+      "sigma_eff_y_S_m": 0.8211441312468515,
+      "lambda_eff_y_W_m_K": 1.3553162080566548,
+      "connectivity_z": 1.0
+    },
+    {
+      "study": "electrode_thickness",
+      "case": "thickness_24",
+      "architecture": "uniform_random_packing",
+      "porosity_target": 0.34,
+      "active_fraction_target": 0.54,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "baseline",
+      "compression_ratio": 0.0,
+      "thickness_voxels": 24,
+      "seed": 119,
+      "pore_fraction_actual": 0.34002057613168724,
+      "active_fraction_actual": 0.5399948559670782,
+      "cbd_fraction_actual": 0.11998456790123457,
+      "connected_pore_fraction_z": 0.6202723146747352,
+      "tortuosity_z": 6.294130203794644,
+      "D_eff_z_m2_s": 1.4045681759322409e-11,
+      "D_eff_z_bruggeman_m2_s": 5.1550293980153075e-11,
+      "D_eff_z_vs_bruggeman_ratio": 0.2724655996089957,
+      "kappa_eff_z_S_m": 0.054021852920470806,
+      "kappa_eff_z_bruggeman_S_m": 0.19827036146212723,
+      "kappa_eff_z_vs_bruggeman_ratio": 0.2724655996089957,
+      "sigma_eff_z_S_m": 0.353292479024938,
+      "lambda_eff_z_W_m_K": 1.2682616009243188,
+      "D_eff_anisotropy": 287461.2199722281,
+      "sigma_eff_anisotropy": 4.2495939544980175,
+      "lambda_eff_anisotropy": 1.101596430467661,
+      "connectivity_x": 0.0,
+      "tortuosity_x": 382465.9208703581,
+      "D_eff_x_m2_s": 2.31145691603213e-16,
+      "kappa_eff_x_S_m": 8.890218907815886e-07,
+      "sigma_eff_x_S_m": 1.501349583033994,
+      "lambda_eff_x_W_m_K": 1.1812294956982186,
+      "connectivity_y": 1.0,
+      "tortuosity_y": 1.330495713151529,
+      "D_eff_y_m2_s": 6.644542249958401e-11,
+      "kappa_eff_y_S_m": 0.2555593173060924,
+      "sigma_eff_y_S_m": 0.8726163731578673,
+      "lambda_eff_y_W_m_K": 1.301238196024273,
+      "connectivity_z": 0.6202723146747352
+    },
+    {
+      "study": "electrode_thickness",
+      "case": "thickness_30",
+      "architecture": "uniform_random_packing",
+      "porosity_target": 0.34,
+      "active_fraction_target": 0.54,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "baseline",
+      "compression_ratio": 0.0,
+      "thickness_voxels": 30,
+      "seed": 120,
+      "pore_fraction_actual": 0.34002057613168724,
+      "active_fraction_actual": 0.5400205761316872,
+      "cbd_fraction_actual": 0.11995884773662552,
+      "connected_pore_fraction_z": 0.999697428139183,
+      "tortuosity_z": 3.8610761483258944,
+      "D_eff_z_m2_s": 2.2896556917834925e-11,
+      "D_eff_z_bruggeman_m2_s": 5.1550293980153075e-11,
+      "D_eff_z_vs_bruggeman_ratio": 0.4441595798978397,
+      "kappa_eff_z_S_m": 0.08806368045321125,
+      "kappa_eff_z_bruggeman_S_m": 0.19827036146212723,
+      "kappa_eff_z_vs_bruggeman_ratio": 0.44415957989783966,
+      "sigma_eff_z_S_m": 0.13336138337118944,
+      "lambda_eff_z_W_m_K": 1.2188335209289238,
+      "D_eff_anisotropy": 1.6979777539472918,
+      "sigma_eff_anisotropy": 4.470791869653745,
+      "lambda_eff_anisotropy": 1.055356465233963,
+      "connectivity_x": 0.999697428139183,
+      "tortuosity_x": 3.0156741363974007,
+      "D_eff_x_m2_s": 2.931528600097685e-11,
+      "kappa_eff_x_S_m": 0.11275110000375713,
+      "sigma_eff_x_S_m": 0.40262535239824726,
+      "lambda_eff_x_W_m_K": 1.1757451686124918,
+      "connectivity_y": 0.999697428139183,
+      "tortuosity_y": 2.273926227449119,
+      "D_eff_y_m2_s": 3.887784428847167e-11,
+      "kappa_eff_y_S_m": 0.1495301703402757,
+      "sigma_eff_y_S_m": 0.5962309885016899,
+      "lambda_eff_y_W_m_K": 1.2408302651627894,
+      "connectivity_z": 0.999697428139183
+    },
+    {
+      "study": "architecture",
+      "case": "uniform_random_packing",
+      "architecture": "uniform_random_packing",
+      "porosity_target": 0.34,
+      "active_fraction_target": 0.54,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "baseline",
+      "compression_ratio": 0.0,
+      "thickness_voxels": 18,
+      "seed": 121,
+      "pore_fraction_actual": 0.34002057613168724,
+      "active_fraction_actual": 0.5399519890260631,
+      "cbd_fraction_actual": 0.12002743484224966,
+      "connected_pore_fraction_z": 0.0,
+      "tortuosity_z": 1023818.6110876852,
+      "D_eff_z_m2_s": 8.6348645001011e-17,
+      "D_eff_z_bruggeman_m2_s": 5.1550293980153075e-11,
+      "D_eff_z_vs_bruggeman_ratio": 1.6750369073405348e-06,
+      "kappa_eff_z_S_m": 3.3211017308081157e-07,
+      "kappa_eff_z_bruggeman_S_m": 0.19827036146212723,
+      "kappa_eff_z_vs_bruggeman_ratio": 1.6750369073405348e-06,
+      "sigma_eff_z_S_m": 0.15430580907407776,
+      "lambda_eff_z_W_m_K": 1.1509745410227996,
+      "D_eff_anisotropy": 621103.0574996196,
+      "sigma_eff_anisotropy": 6.348590151812163,
+      "lambda_eff_anisotropy": 1.1281012673641295,
+      "connectivity_x": 0.9127584467977812,
+      "tortuosity_x": 2.439651595505767,
+      "D_eff_x_m2_s": 3.6236874952593906e-11,
+      "kappa_eff_x_S_m": 0.13937259597151502,
+      "sigma_eff_x_S_m": 0.9796243398550979,
+      "lambda_eff_x_W_m_K": 1.1959288788198479,
+      "connectivity_y": 0.9344427634896622,
+      "tortuosity_y": 1.6483876527822638,
+      "D_eff_y_m2_s": 5.363140742107717e-11,
+      "kappa_eff_y_S_m": 0.2062746439272199,
+      "sigma_eff_y_S_m": 0.2542799994384316,
+      "lambda_eff_y_W_m_K": 1.2984158384316675,
+      "connectivity_z": 0.0
+    },
+    {
+      "study": "architecture",
+      "case": "graded_porosity",
+      "architecture": "graded_porosity",
+      "porosity_target": 0.34,
+      "active_fraction_target": 0.54,
+      "cbd_fraction_target": 0.12,
+      "particle_size_distribution": "baseline",
+      "compression_ratio": 0.0,
+      "thickness_voxels": 18,
+      "seed": 122,
+      "pore_fraction_actual": 0.35065157750342935,
+      "active_fraction_actual": 0.5300068587105624,
+      "cbd_fraction_actual": 0.11934156378600823,
+      "connected_pore_fraction_z": 0.9403422982885086,
+      "tortuosity_z": 3.7922567391181032,
+      "D_eff_z_m2_s": 2.4040938265190677e-11,
+      "D_eff_z_bruggeman_m2_s": 5.398673256835446e-11,
+      "D_eff_z_vs_bruggeman_ratio": 0.44531197058002386,
+      "kappa_eff_z_S_m": 0.0924651471738103,
+      "kappa_eff_z_bruggeman_S_m": 0.20764127910905564,
+      "kappa_eff_z_vs_bruggeman_ratio": 0.4453119705800238,
+      "sigma_eff_z_S_m": 0.06630410221033224,
+      "lambda_eff_z_W_m_K": 1.2000985758245135,
+      "D_eff_anisotropy": 2.098761255798584,
+      "sigma_eff_anisotropy": 1.3268170080198025,
+      "lambda_eff_anisotropy": 1.0620724704946576,
+      "connectivity_x": 0.9511002444987775,
+      "tortuosity_x": 5.863899292225662,
+      "D_eff_x_m2_s": 1.5547574337056524e-11,
+      "kappa_eff_x_S_m": 0.059798362834832794,
+      "sigma_eff_x_S_m": 0.0503388340167171,
+      "lambda_eff_x_W_m_K": 1.1299592157450147,
+      "connectivity_y": 0.941320293398533,
+      "tortuosity_y": 7.959041516102154,
+      "D_eff_y_m2_s": 1.1454822790714723e-11,
+      "kappa_eff_y_S_m": 0.04405701073351817,
+      "sigma_eff_y_S_m": 0.04997230349744104,
+      "lambda_eff_y_W_m_K": 1.149729141393681,
+      "connectivity_z": 0.9403422982885086
+    }
+  ],
+  "full": {
+    "porosity_0.20": {
+      "case": {
+        "study": "porosity",
+        "case": "porosity_0.20",
+        "architecture": "uniform_random_packing",
+        "porosity_target": 0.2,
+        "active_fraction_target": 0.68,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "baseline",
+        "compression_ratio": 0.0,
+        "thickness_voxels": 18,
+        "seed": 101
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.2001028806584362,
+          "active material": 0.6800411522633745,
+          "carbon-binder domain": 0.1198559670781893
+        },
+        "porosity": 0.2001028806584362,
+        "puma_porosity": 0.2001028806584362,
+        "connected_pore_fraction": 0.9940017137960583,
+        "connected_pore_fraction_by_direction": {
+          "x": 0.0,
+          "y": 0.9940017137960583,
+          "z": 0.9940017137960583
+        },
+        "D_eff": {
+          "x": 9.06001168703711e-17,
+          "y": 2.8244761354200528e-11,
+          "z": 1.8635735391526142e-11
+        },
+        "kappa_eff": {
+          "x": 3.484619879629658e-07,
+          "y": 0.10863369751615588,
+          "z": 0.07167590535202363
+        },
+        "sigma_eff": {
+          "x": 0.16911047136312818,
+          "y": 2.554486051925403,
+          "z": 1.4554355669026027
+        },
+        "lambda_eff": {
+          "x": 1.2196837401281795,
+          "y": 1.534910418450687,
+          "z": 1.5517492993740358
+        },
+        "tortuosity": {
+          "x": 574245.9366319834,
+          "y": 1.8419964084226916,
+          "z": 2.791773325717562
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.2001028806584362,
+        "active": 0.6800411522633745,
+        "cbd": 0.1198559670781893
+      }
+    },
+    "porosity_0.30": {
+      "case": {
+        "study": "porosity",
+        "case": "porosity_0.30",
+        "architecture": "uniform_random_packing",
+        "porosity_target": 0.3,
+        "active_fraction_target": 0.58,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "baseline",
+        "compression_ratio": 0.0,
+        "thickness_voxels": 18,
+        "seed": 102
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.3000685871056241,
+          "active material": 0.5799039780521262,
+          "carbon-binder domain": 0.12002743484224966
+        },
+        "porosity": 0.3000685871056241,
+        "puma_porosity": 0.3000685871056241,
+        "connected_pore_fraction": 0.96,
+        "connected_pore_fraction_by_direction": {
+          "x": 0.9588571428571429,
+          "y": 0.0,
+          "z": 0.96
+        },
+        "D_eff": {
+          "x": 2.3432462996551067e-11,
+          "y": 8.955035922097197e-17,
+          "z": 4.506148120432013e-11
+        },
+        "kappa_eff": {
+          "x": 0.09012485767904257,
+          "y": 3.444244585421999e-07,
+          "z": 0.17331338924738512
+        },
+        "sigma_eff": {
+          "x": 0.190254119046456,
+          "y": 0.7412206053571535,
+          "z": 0.583423448660986
+        },
+        "lambda_eff": {
+          "x": 1.3203274126877895,
+          "y": 1.2454567243754746,
+          "z": 1.3495902056706455
+        },
+        "tortuosity": {
+          "x": 3.3294764045480583,
+          "y": 871217.4169502507,
+          "z": 1.7313641398894484
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.3000685871056241,
+        "active": 0.5799039780521262,
+        "cbd": 0.12002743484224966
+      }
+    },
+    "porosity_0.40": {
+      "case": {
+        "study": "porosity",
+        "case": "porosity_0.40",
+        "architecture": "uniform_random_packing",
+        "porosity_target": 0.4,
+        "active_fraction_target": 0.48,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "baseline",
+        "compression_ratio": 0.0,
+        "thickness_voxels": 18,
+        "seed": 103
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.40003429355281206,
+          "active material": 0.4799382716049383,
+          "carbon-binder domain": 0.12002743484224966
+        },
+        "porosity": 0.40003429355281206,
+        "puma_porosity": 0.40003429355281206,
+        "connected_pore_fraction": 0.9639948564080583,
+        "connected_pore_fraction_by_direction": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.9639948564080583
+        },
+        "D_eff": {
+          "x": 2.2536097676550638e-11,
+          "y": 5.6218550929399176e-11,
+          "z": 6.306453557200336e-11
+        },
+        "kappa_eff": {
+          "x": 0.086677298755964,
+          "y": 0.21622519588230454,
+          "z": 0.24255590604616678
+        },
+        "sigma_eff": {
+          "x": 0.563621944096105,
+          "y": 1.1412181456807948,
+          "z": 1.170194725977328
+        },
+        "lambda_eff": {
+          "x": 1.1046045527887585,
+          "y": 1.0842327633833917,
+          "z": 1.2274709874422765
+        },
+        "tortuosity": {
+          "x": 4.61521412520123,
+          "y": 1.8500817720177174,
+          "z": 1.6492457350293162
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.40003429355281206,
+        "active": 0.4799382716049383,
+        "cbd": 0.12002743484224966
+      }
+    },
+    "porosity_0.50": {
+      "case": {
+        "study": "porosity",
+        "case": "porosity_0.50",
+        "architecture": "uniform_random_packing",
+        "porosity_target": 0.5,
+        "active_fraction_target": 0.38,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "baseline",
+        "compression_ratio": 0.0,
+        "thickness_voxels": 18,
+        "seed": 104
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.5,
+          "active material": 0.37997256515775035,
+          "carbon-binder domain": 0.12002743484224966
+        },
+        "porosity": 0.5,
+        "puma_porosity": 0.5,
+        "connected_pore_fraction": 1.0,
+        "connected_pore_fraction_by_direction": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "D_eff": {
+          "x": 3.628965155533235e-11,
+          "y": 8.43013667912232e-11,
+          "z": 9.475998563315931e-11
+        },
+        "kappa_eff": {
+          "x": 0.13957558290512442,
+          "y": 0.3242360261200892,
+          "z": 0.3644614832044589
+        },
+        "sigma_eff": {
+          "x": 0.12404590876811175,
+          "y": 0.864842091926855,
+          "z": 1.0897711931349146
+        },
+        "lambda_eff": {
+          "x": 0.9345711166773043,
+          "y": 0.9011459718274025,
+          "z": 1.058299096994139
+        },
+        "tortuosity": {
+          "x": 3.5822884604384684,
+          "y": 1.5420865040296665,
+          "z": 1.3718870800937433
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.5,
+        "active": 0.37997256515775035,
+        "cbd": 0.12002743484224966
+      }
+    },
+    "cbd_0.06": {
+      "case": {
+        "study": "cbd_loading",
+        "case": "cbd_0.06",
+        "architecture": "uniform_random_packing",
+        "porosity_target": 0.34,
+        "active_fraction_target": 0.5999999999999999,
+        "cbd_fraction_target": 0.06,
+        "particle_size_distribution": "baseline",
+        "compression_ratio": 0.0,
+        "thickness_voxels": 18,
+        "seed": 105
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.34002057613168724,
+          "active material": 0.5999657064471879,
+          "carbon-binder domain": 0.06001371742112483
+        },
+        "porosity": 0.34002057613168724,
+        "puma_porosity": 0.34002057613168724,
+        "connected_pore_fraction": 0.9969742813918305,
+        "connected_pore_fraction_by_direction": {
+          "x": 0.9969742813918305,
+          "y": 0.0,
+          "z": 0.9969742813918305
+        },
+        "D_eff": {
+          "x": 2.0351204952719358e-11,
+          "y": 1.5372609835157557e-16,
+          "z": 6.93672171605053e-11
+        },
+        "kappa_eff": {
+          "x": 0.07827386520276677,
+          "y": 5.912542244291369e-07,
+          "z": 0.26679698907886656
+        },
+        "sigma_eff": {
+          "x": 0.05957633322238734,
+          "y": 0.052752194898280355,
+          "z": 0.08051120536061035
+        },
+        "lambda_eff": {
+          "x": 1.3014363783551872,
+          "y": 1.3107305462928498,
+          "z": 1.4807150674347698
+        },
+        "tortuosity": {
+          "x": 4.343986019482636,
+          "y": 575083.5462697644,
+          "z": 1.274454323137715
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.34002057613168724,
+        "active": 0.5999657064471879,
+        "cbd": 0.06001371742112483
+      }
+    },
+    "cbd_0.12": {
+      "case": {
+        "study": "cbd_loading",
+        "case": "cbd_0.12",
+        "architecture": "uniform_random_packing",
+        "porosity_target": 0.34,
+        "active_fraction_target": 0.5399999999999999,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "baseline",
+        "compression_ratio": 0.0,
+        "thickness_voxels": 18,
+        "seed": 106
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.34002057613168724,
+          "active material": 0.5399519890260631,
+          "carbon-binder domain": 0.12002743484224966
+        },
+        "porosity": 0.34002057613168724,
+        "puma_porosity": 0.34002057613168724,
+        "connected_pore_fraction": 1.0,
+        "connected_pore_fraction_by_direction": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "D_eff": {
+          "x": 3.049319768711438e-11,
+          "y": 3.380583810333399e-11,
+          "z": 2.7490076134531555e-11
+        },
+        "kappa_eff": {
+          "x": 0.11728152956582454,
+          "y": 0.1300224542435923,
+          "z": 0.1057310620558906
+        },
+        "sigma_eff": {
+          "x": 0.5818572470865012,
+          "y": 0.18599088242198897,
+          "z": 0.1474045405660664
+        },
+        "lambda_eff": {
+          "x": 1.201794537037563,
+          "y": 1.222348572018426,
+          "z": 1.2218612934745299
+        },
+        "tortuosity": {
+          "x": 2.8991826538282814,
+          "y": 2.6150912018217345,
+          "z": 3.2159005075722082
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.34002057613168724,
+        "active": 0.5399519890260631,
+        "cbd": 0.12002743484224966
+      }
+    },
+    "cbd_0.18": {
+      "case": {
+        "study": "cbd_loading",
+        "case": "cbd_0.18",
+        "architecture": "uniform_random_packing",
+        "porosity_target": 0.34,
+        "active_fraction_target": 0.4799999999999999,
+        "cbd_fraction_target": 0.18,
+        "particle_size_distribution": "baseline",
+        "compression_ratio": 0.0,
+        "thickness_voxels": 18,
+        "seed": 107
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.34002057613168724,
+          "active material": 0.4799382716049383,
+          "carbon-binder domain": 0.1800411522633745
+        },
+        "porosity": 0.34002057613168724,
+        "puma_porosity": 0.34002057613168724,
+        "connected_pore_fraction": 1.0,
+        "connected_pore_fraction_by_direction": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "D_eff": {
+          "x": 2.5983775849204217e-11,
+          "y": 3.918367649770407e-11,
+          "z": 3.1904898835667135e-11
+        },
+        "kappa_eff": {
+          "x": 0.09993759942001623,
+          "y": 0.15070644806809258,
+          "z": 0.12271114936795052
+        },
+        "sigma_eff": {
+          "x": 3.2869954447940706,
+          "y": 3.377424387002732,
+          "z": 2.400015702666891
+        },
+        "lambda_eff": {
+          "x": 1.0113376640031029,
+          "y": 1.1965326149815563,
+          "z": 1.0812418393350174
+        },
+        "tortuosity": {
+          "x": 3.4023288342423945,
+          "y": 2.256178023504729,
+          "z": 2.7709020564393247
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.34002057613168724,
+        "active": 0.4799382716049383,
+        "cbd": 0.1800411522633745
+      }
+    },
+    "cbd_0.24": {
+      "case": {
+        "study": "cbd_loading",
+        "case": "cbd_0.24",
+        "architecture": "uniform_random_packing",
+        "porosity_target": 0.34,
+        "active_fraction_target": 0.41999999999999993,
+        "cbd_fraction_target": 0.24,
+        "particle_size_distribution": "baseline",
+        "compression_ratio": 0.0,
+        "thickness_voxels": 18,
+        "seed": 108
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.34002057613168724,
+          "active material": 0.4200960219478738,
+          "carbon-binder domain": 0.23988340192043897
+        },
+        "porosity": 0.34002057613168724,
+        "puma_porosity": 0.34002057613168724,
+        "connected_pore_fraction": 1.0,
+        "connected_pore_fraction_by_direction": {
+          "x": 0.0,
+          "y": 0.9455370650529501,
+          "z": 1.0
+        },
+        "D_eff": {
+          "x": 2.589770006547474e-16,
+          "y": 3.592866929561675e-11,
+          "z": 7.706538793704037e-11
+        },
+        "kappa_eff": {
+          "x": 9.96065387133644e-07,
+          "y": 0.13818718959852597,
+          "z": 0.2964053382193861
+        },
+        "sigma_eff": {
+          "x": 3.5290365147586877,
+          "y": 7.822988498710506,
+          "z": 16.921869149003413
+        },
+        "lambda_eff": {
+          "x": 0.8023666842620963,
+          "y": 1.0576614097383277,
+          "z": 1.174311194992401
+        },
+        "tortuosity": {
+          "x": 341363.71017786005,
+          "y": 2.4605795741236656,
+          "z": 1.1471472753301732
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.34002057613168724,
+        "active": 0.4200960219478738,
+        "cbd": 0.23988340192043897
+      }
+    },
+    "psd_fine": {
+      "case": {
+        "study": "particle_size_distribution",
+        "case": "psd_fine",
+        "architecture": "uniform_random_packing",
+        "porosity_target": 0.34,
+        "active_fraction_target": 0.54,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "fine",
+        "radius_min": 1.6,
+        "radius_max": 3.4,
+        "particle_count": 95,
+        "compression_ratio": 0.0,
+        "thickness_voxels": 18,
+        "seed": 109
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.34002057613168724,
+          "active material": 0.5399519890260631,
+          "carbon-binder domain": 0.12002743484224966
+        },
+        "porosity": 0.34002057613168724,
+        "puma_porosity": 0.34002057613168724,
+        "connected_pore_fraction": 1.0,
+        "connected_pore_fraction_by_direction": {
+          "x": 0.9924357034795764,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "D_eff": {
+          "x": 2.8182231302192392e-11,
+          "y": 2.8688750800237494e-11,
+          "z": 3.578980248333804e-11
+        },
+        "kappa_eff": {
+          "x": 0.1083931973161246,
+          "y": 0.11034134923168268,
+          "z": 0.1376530864743771
+        },
+        "sigma_eff": {
+          "x": 1.3553087768349252,
+          "y": 0.14551048281286275,
+          "z": 0.5575756048018619
+        },
+        "lambda_eff": {
+          "x": 1.2176262755140985,
+          "y": 1.1976569546526377,
+          "z": 1.2854691766219726
+        },
+        "tortuosity": {
+          "x": 3.136918040530074,
+          "y": 3.081533609107401,
+          "z": 2.470126786405033
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.34002057613168724,
+        "active": 0.5399519890260631,
+        "cbd": 0.12002743484224966
+      }
+    },
+    "psd_baseline": {
+      "case": {
+        "study": "particle_size_distribution",
+        "case": "psd_baseline",
+        "architecture": "uniform_random_packing",
+        "porosity_target": 0.34,
+        "active_fraction_target": 0.54,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "baseline",
+        "radius_min": 2.2,
+        "radius_max": 5.2,
+        "particle_count": 55,
+        "compression_ratio": 0.0,
+        "thickness_voxels": 18,
+        "seed": 110
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.34002057613168724,
+          "active material": 0.5399519890260631,
+          "carbon-binder domain": 0.12002743484224966
+        },
+        "porosity": 0.34002057613168724,
+        "puma_porosity": 0.34002057613168724,
+        "connected_pore_fraction": 1.0,
+        "connected_pore_fraction_by_direction": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "D_eff": {
+          "x": 5.4767782177874774e-11,
+          "y": 2.5429219365272778e-11,
+          "z": 3.123019633898439e-11
+        },
+        "kappa_eff": {
+          "x": 0.21064531606874914,
+          "y": 0.09780468986643377,
+          "z": 0.12011613976532456
+        },
+        "sigma_eff": {
+          "x": 0.8403492272037062,
+          "y": 0.839241784650078,
+          "z": 1.069509581357992
+        },
+        "lambda_eff": {
+          "x": 1.260762758733105,
+          "y": 1.228804317326849,
+          "z": 1.1437883581230486
+        },
+        "tortuosity": {
+          "x": 1.614185316234202,
+          "y": 3.4765262953753417,
+          "z": 2.830765097812819
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.34002057613168724,
+        "active": 0.5399519890260631,
+        "cbd": 0.12002743484224966
+      }
+    },
+    "psd_coarse": {
+      "case": {
+        "study": "particle_size_distribution",
+        "case": "psd_coarse",
+        "architecture": "uniform_random_packing",
+        "porosity_target": 0.34,
+        "active_fraction_target": 0.54,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "coarse",
+        "radius_min": 3.8,
+        "radius_max": 7.0,
+        "particle_count": 28,
+        "compression_ratio": 0.0,
+        "thickness_voxels": 18,
+        "seed": 111
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.34002057613168724,
+          "active material": 0.5399519890260631,
+          "carbon-binder domain": 0.12002743484224966
+        },
+        "porosity": 0.34002057613168724,
+        "puma_porosity": 0.34002057613168724,
+        "connected_pore_fraction": 0.0,
+        "connected_pore_fraction_by_direction": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0
+        },
+        "D_eff": {
+          "x": 5.521387409175359e-11,
+          "y": 4.9225490358805587e-11,
+          "z": 1.704053023080725e-17
+        },
+        "kappa_eff": {
+          "x": 0.2123610541990523,
+          "y": 0.18932880907232918,
+          "z": 6.554050088772019e-08
+        },
+        "sigma_eff": {
+          "x": 0.4329773911737044,
+          "y": 0.22071525797384914,
+          "z": 0.434210197705222
+        },
+        "lambda_eff": {
+          "x": 1.2713018318452336,
+          "y": 1.3152266379969415,
+          "z": 1.1023464350735994
+        },
+        "tortuosity": {
+          "x": 1.6011437568631388,
+          "y": 1.7959262396341877,
+          "z": 5187945.949851509
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.34002057613168724,
+        "active": 0.5399519890260631,
+        "cbd": 0.12002743484224966
+      }
+    },
+    "psd_bimodal": {
+      "case": {
+        "study": "particle_size_distribution",
+        "case": "psd_bimodal",
+        "architecture": "uniform_random_packing",
+        "porosity_target": 0.34,
+        "active_fraction_target": 0.54,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "bimodal",
+        "radius_min": 1.6,
+        "radius_max": 6.8,
+        "particle_count": 70,
+        "compression_ratio": 0.0,
+        "thickness_voxels": 18,
+        "seed": 112
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.34002057613168724,
+          "active material": 0.5399519890260631,
+          "carbon-binder domain": 0.12002743484224966
+        },
+        "porosity": 0.34002057613168724,
+        "puma_porosity": 0.34002057613168724,
+        "connected_pore_fraction": 1.0,
+        "connected_pore_fraction_by_direction": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "D_eff": {
+          "x": 7.982544100675977e-17,
+          "y": 4.1000740260054e-11,
+          "z": 5.7222223279667104e-11
+        },
+        "kappa_eff": {
+          "x": 3.0702092694907604e-07,
+          "y": 0.15769515484636154,
+          "z": 0.2200854741525658
+        },
+        "sigma_eff": {
+          "x": 0.12236721770756612,
+          "y": 0.6232245455309324,
+          "z": 0.29487511446929837
+        },
+        "lambda_eff": {
+          "x": 1.0958879849498633,
+          "y": 1.3105905141248342,
+          "z": 1.3286720483778296
+        },
+        "tortuosity": {
+          "x": 1107483.3872418236,
+          "y": 2.156189113501685,
+          "z": 1.544947831931793
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.34002057613168724,
+        "active": 0.5399519890260631,
+        "cbd": 0.12002743484224966
+      }
+    },
+    "compression_0.00": {
+      "case": {
+        "study": "calendering",
+        "case": "compression_0.00",
+        "architecture": "uniform_random_packing",
+        "porosity_target": 0.34,
+        "active_fraction_target": 0.54,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "baseline",
+        "compression_ratio": 0.0,
+        "thickness_voxels": 18,
+        "seed": 113
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.34002057613168724,
+          "active material": 0.5399519890260631,
+          "carbon-binder domain": 0.12002743484224966
+        },
+        "porosity": 0.34002057613168724,
+        "puma_porosity": 0.34002057613168724,
+        "connected_pore_fraction": 0.0,
+        "connected_pore_fraction_by_direction": {
+          "x": 1.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "D_eff": {
+          "x": 6.728382375827018e-11,
+          "y": 5.173161274527263e-16,
+          "z": 2.1487206006820253e-16
+        },
+        "kappa_eff": {
+          "x": 0.2587839375318084,
+          "y": 1.989677413279717e-06,
+          "z": 8.264310002623175e-07
+        },
+        "sigma_eff": {
+          "x": 0.7124427540398102,
+          "y": 0.15906641277424122,
+          "z": 0.09826096670704573
+        },
+        "lambda_eff": {
+          "x": 1.332494094191199,
+          "y": 1.1271064202012573,
+          "z": 1.2466521760504512
+        },
+        "tortuosity": {
+          "x": 1.3139168503837053,
+          "y": 170892.31342844106,
+          "z": 411432.50437575707
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.34002057613168724,
+        "active": 0.5399519890260631,
+        "cbd": 0.12002743484224966
+      }
+    },
+    "compression_0.15": {
+      "case": {
+        "study": "calendering",
+        "case": "compression_0.15",
+        "architecture": "calendered",
+        "porosity_target": 0.34,
+        "active_fraction_target": 0.54,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "baseline",
+        "compression_ratio": 0.15,
+        "thickness_voxels": 18,
+        "seed": 114
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.3088134430727023,
+          "active material": 0.5637860082304527,
+          "carbon-binder domain": 0.127400548696845
+        },
+        "porosity": 0.3088134430727023,
+        "puma_porosity": 0.3088134430727023,
+        "connected_pore_fraction": 1.0,
+        "connected_pore_fraction_by_direction": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "D_eff": {
+          "x": 3.0498740370959506e-16,
+          "y": 3.220887866862655e-11,
+          "z": 4.198610002573386e-11
+        },
+        "kappa_eff": {
+          "x": 1.173028475806135e-06,
+          "y": 0.12388030257164058,
+          "z": 0.1614850000989764
+        },
+        "sigma_eff": {
+          "x": 0.16782913539847127,
+          "y": 2.1245101531136528,
+          "z": 0.2428588252892814
+        },
+        "lambda_eff": {
+          "x": 1.2677641999769418,
+          "y": 1.183263857750211,
+          "z": 1.2412476475244996
+        },
+        "tortuosity": {
+          "x": 263261.6764571532,
+          "y": 2.492837332990158,
+          "z": 1.9123351573423306
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.3088134430727023,
+        "active": 0.5637860082304527,
+        "cbd": 0.127400548696845
+      }
+    },
+    "compression_0.30": {
+      "case": {
+        "study": "calendering",
+        "case": "compression_0.30",
+        "architecture": "calendered",
+        "porosity_target": 0.34,
+        "active_fraction_target": 0.54,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "baseline",
+        "compression_ratio": 0.3,
+        "thickness_voxels": 18,
+        "seed": 115
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.2800068587105624,
+          "active material": 0.585562414266118,
+          "carbon-binder domain": 0.13443072702331962
+        },
+        "porosity": 0.2800068587105624,
+        "puma_porosity": 0.2800068587105624,
+        "connected_pore_fraction": 0.9987752602571953,
+        "connected_pore_fraction_by_direction": {
+          "x": 0.9987752602571953,
+          "y": 0.9987752602571953,
+          "z": 0.9987752602571953
+        },
+        "D_eff": {
+          "x": 3.138095236639607e-11,
+          "y": 1.680605152614598e-11,
+          "z": 1.2811193991964393e-11
+        },
+        "kappa_eff": {
+          "x": 0.12069597063998491,
+          "y": 0.06463865971594608,
+          "z": 0.0492738230460169
+        },
+        "sigma_eff": {
+          "x": 1.417718334329701,
+          "y": 0.37617501796687985,
+          "z": 1.563167726072885
+        },
+        "lambda_eff": {
+          "x": 1.3345951932856523,
+          "y": 1.2044604302785795,
+          "z": 1.2698338259909066
+        },
+        "tortuosity": {
+          "x": 2.3199354313639367,
+          "y": 4.3318790943539,
+          "z": 5.682669648934356
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.2800068587105624,
+        "active": 0.585562414266118,
+        "cbd": 0.13443072702331962
+      }
+    },
+    "compression_0.45": {
+      "case": {
+        "study": "calendering",
+        "case": "compression_0.45",
+        "architecture": "calendered",
+        "porosity_target": 0.34,
+        "active_fraction_target": 0.54,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "baseline",
+        "compression_ratio": 0.45,
+        "thickness_voxels": 18,
+        "seed": 116
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.25171467764060357,
+          "active material": 0.6093964334705075,
+          "carbon-binder domain": 0.1388888888888889
+        },
+        "porosity": 0.25171467764060357,
+        "puma_porosity": 0.25171467764060357,
+        "connected_pore_fraction": 0.9925068119891008,
+        "connected_pore_fraction_by_direction": {
+          "x": 0.9182561307901907,
+          "y": 0.9713896457765667,
+          "z": 0.9925068119891008
+        },
+        "D_eff": {
+          "x": 1.1143170907317561e-11,
+          "y": 2.2215929007445176e-11,
+          "z": 1.464628814523792e-11
+        },
+        "kappa_eff": {
+          "x": 0.04285834964352908,
+          "y": 0.08544588079786607,
+          "z": 0.05633187748168432
+        },
+        "sigma_eff": {
+          "x": 0.49695389438209553,
+          "y": 0.6954407473741606,
+          "z": 0.6118297470153828
+        },
+        "lambda_eff": {
+          "x": 1.3194759816939565,
+          "y": 1.2804245153702833,
+          "z": 1.215669606466029
+        },
+        "tortuosity": {
+          "x": 5.873177099310179,
+          "y": 2.9458959904230975,
+          "z": 4.46842336690173
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.25171467764060357,
+        "active": 0.6093964334705075,
+        "cbd": 0.1388888888888889
+      }
+    },
+    "thickness_12": {
+      "case": {
+        "study": "electrode_thickness",
+        "case": "thickness_12",
+        "architecture": "uniform_random_packing",
+        "porosity_target": 0.34,
+        "active_fraction_target": 0.54,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "baseline",
+        "compression_ratio": 0.0,
+        "thickness_voxels": 12,
+        "seed": 117
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.34002057613168724,
+          "active material": 0.539866255144033,
+          "carbon-binder domain": 0.12011316872427984
+        },
+        "porosity": 0.34002057613168724,
+        "puma_porosity": 0.34002057613168724,
+        "connected_pore_fraction": 1.0,
+        "connected_pore_fraction_by_direction": {
+          "x": 0.9969742813918305,
+          "y": 0.9969742813918305,
+          "z": 1.0
+        },
+        "D_eff": {
+          "x": 1.3941124984263311e-11,
+          "y": 2.1545643373352782e-11,
+          "z": 3.947292976208354e-11
+        },
+        "kappa_eff": {
+          "x": 0.053619711477935816,
+          "y": 0.08286785912827993,
+          "z": 0.15181896062339822
+        },
+        "sigma_eff": {
+          "x": 0.8498712107522233,
+          "y": 0.11193103637836757,
+          "z": 0.12748126900274417
+        },
+        "lambda_eff": {
+          "x": 1.2127049567747246,
+          "y": 1.2566852376481359,
+          "z": 1.1556437859984652
+        },
+        "tortuosity": {
+          "x": 6.341335429818633,
+          "y": 4.10316592836474,
+          "z": 2.2396450004366812
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.34002057613168724,
+        "active": 0.539866255144033,
+        "cbd": 0.12011316872427984
+      }
+    },
+    "thickness_18": {
+      "case": {
+        "study": "electrode_thickness",
+        "case": "thickness_18",
+        "architecture": "uniform_random_packing",
+        "porosity_target": 0.34,
+        "active_fraction_target": 0.54,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "baseline",
+        "compression_ratio": 0.0,
+        "thickness_voxels": 18,
+        "seed": 118
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.34002057613168724,
+          "active material": 0.5399519890260631,
+          "carbon-binder domain": 0.12002743484224966
+        },
+        "porosity": 0.34002057613168724,
+        "puma_porosity": 0.34002057613168724,
+        "connected_pore_fraction": 1.0,
+        "connected_pore_fraction_by_direction": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "D_eff": {
+          "x": 5.625903894828153e-17,
+          "y": 7.262098039654514e-11,
+          "z": 4.943746219915371e-11
+        },
+        "kappa_eff": {
+          "x": 2.1638091903185207e-07,
+          "y": 0.2793114630636352,
+          "z": 0.19014408538136043
+        },
+        "sigma_eff": {
+          "x": 1.7365969022856746,
+          "y": 0.8211441312468515,
+          "z": 1.491869842504547
+        },
+        "lambda_eff": {
+          "x": 1.050288668197006,
+          "y": 1.3553162080566548,
+          "z": 1.3190969997606534
+        },
+        "tortuosity": {
+          "x": 1571398.1512465752,
+          "y": 1.217352744503081,
+          "z": 1.7882258890658032
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.34002057613168724,
+        "active": 0.5399519890260631,
+        "cbd": 0.12002743484224966
+      }
+    },
+    "thickness_24": {
+      "case": {
+        "study": "electrode_thickness",
+        "case": "thickness_24",
+        "architecture": "uniform_random_packing",
+        "porosity_target": 0.34,
+        "active_fraction_target": 0.54,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "baseline",
+        "compression_ratio": 0.0,
+        "thickness_voxels": 24,
+        "seed": 119
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.34002057613168724,
+          "active material": 0.5399948559670782,
+          "carbon-binder domain": 0.11998456790123457
+        },
+        "porosity": 0.34002057613168724,
+        "puma_porosity": 0.34002057613168724,
+        "connected_pore_fraction": 0.6202723146747352,
+        "connected_pore_fraction_by_direction": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.6202723146747352
+        },
+        "D_eff": {
+          "x": 2.31145691603213e-16,
+          "y": 6.644542249958401e-11,
+          "z": 1.4045681759322409e-11
+        },
+        "kappa_eff": {
+          "x": 8.890218907815886e-07,
+          "y": 0.2555593173060924,
+          "z": 0.054021852920470806
+        },
+        "sigma_eff": {
+          "x": 1.501349583033994,
+          "y": 0.8726163731578673,
+          "z": 0.353292479024938
+        },
+        "lambda_eff": {
+          "x": 1.1812294956982186,
+          "y": 1.301238196024273,
+          "z": 1.2682616009243188
+        },
+        "tortuosity": {
+          "x": 382465.9208703581,
+          "y": 1.330495713151529,
+          "z": 6.294130203794644
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.34002057613168724,
+        "active": 0.5399948559670782,
+        "cbd": 0.11998456790123457
+      }
+    },
+    "thickness_30": {
+      "case": {
+        "study": "electrode_thickness",
+        "case": "thickness_30",
+        "architecture": "uniform_random_packing",
+        "porosity_target": 0.34,
+        "active_fraction_target": 0.54,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "baseline",
+        "compression_ratio": 0.0,
+        "thickness_voxels": 30,
+        "seed": 120
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.34002057613168724,
+          "active material": 0.5400205761316872,
+          "carbon-binder domain": 0.11995884773662552
+        },
+        "porosity": 0.34002057613168724,
+        "puma_porosity": 0.34002057613168724,
+        "connected_pore_fraction": 0.999697428139183,
+        "connected_pore_fraction_by_direction": {
+          "x": 0.999697428139183,
+          "y": 0.999697428139183,
+          "z": 0.999697428139183
+        },
+        "D_eff": {
+          "x": 2.931528600097685e-11,
+          "y": 3.887784428847167e-11,
+          "z": 2.2896556917834925e-11
+        },
+        "kappa_eff": {
+          "x": 0.11275110000375713,
+          "y": 0.1495301703402757,
+          "z": 0.08806368045321125
+        },
+        "sigma_eff": {
+          "x": 0.40262535239824726,
+          "y": 0.5962309885016899,
+          "z": 0.13336138337118944
+        },
+        "lambda_eff": {
+          "x": 1.1757451686124918,
+          "y": 1.2408302651627894,
+          "z": 1.2188335209289238
+        },
+        "tortuosity": {
+          "x": 3.0156741363974007,
+          "y": 2.273926227449119,
+          "z": 3.8610761483258944
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.34002057613168724,
+        "active": 0.5400205761316872,
+        "cbd": 0.11995884773662552
+      }
+    },
+    "uniform_random_packing": {
+      "case": {
+        "study": "architecture",
+        "case": "uniform_random_packing",
+        "architecture": "uniform_random_packing",
+        "porosity_target": 0.34,
+        "active_fraction_target": 0.54,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "baseline",
+        "compression_ratio": 0.0,
+        "thickness_voxels": 18,
+        "seed": 121
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.34002057613168724,
+          "active material": 0.5399519890260631,
+          "carbon-binder domain": 0.12002743484224966
+        },
+        "porosity": 0.34002057613168724,
+        "puma_porosity": 0.34002057613168724,
+        "connected_pore_fraction": 0.0,
+        "connected_pore_fraction_by_direction": {
+          "x": 0.9127584467977812,
+          "y": 0.9344427634896622,
+          "z": 0.0
+        },
+        "D_eff": {
+          "x": 3.6236874952593906e-11,
+          "y": 5.363140742107717e-11,
+          "z": 8.6348645001011e-17
+        },
+        "kappa_eff": {
+          "x": 0.13937259597151502,
+          "y": 0.2062746439272199,
+          "z": 3.3211017308081157e-07
+        },
+        "sigma_eff": {
+          "x": 0.9796243398550979,
+          "y": 0.2542799994384316,
+          "z": 0.15430580907407776
+        },
+        "lambda_eff": {
+          "x": 1.1959288788198479,
+          "y": 1.2984158384316675,
+          "z": 1.1509745410227996
+        },
+        "tortuosity": {
+          "x": 2.439651595505767,
+          "y": 1.6483876527822638,
+          "z": 1023818.6110876852
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.34002057613168724,
+        "active": 0.5399519890260631,
+        "cbd": 0.12002743484224966
+      }
+    },
+    "graded_porosity": {
+      "case": {
+        "study": "architecture",
+        "case": "graded_porosity",
+        "architecture": "graded_porosity",
+        "porosity_target": 0.34,
+        "active_fraction_target": 0.54,
+        "cbd_fraction_target": 0.12,
+        "particle_size_distribution": "baseline",
+        "compression_ratio": 0.0,
+        "thickness_voxels": 18,
+        "seed": 122
+      },
+      "results": {
+        "solver_backend": "pumapy_finite_volume",
+        "phase_fractions": {
+          "electrolyte-filled pore": 0.35065157750342935,
+          "active material": 0.5300068587105624,
+          "carbon-binder domain": 0.11934156378600823
+        },
+        "porosity": 0.35065157750342935,
+        "puma_porosity": 0.35065157750342935,
+        "connected_pore_fraction": 0.9403422982885086,
+        "connected_pore_fraction_by_direction": {
+          "x": 0.9511002444987775,
+          "y": 0.941320293398533,
+          "z": 0.9403422982885086
+        },
+        "D_eff": {
+          "x": 1.5547574337056524e-11,
+          "y": 1.1454822790714723e-11,
+          "z": 2.4040938265190677e-11
+        },
+        "kappa_eff": {
+          "x": 0.059798362834832794,
+          "y": 0.04405701073351817,
+          "z": 0.0924651471738103
+        },
+        "sigma_eff": {
+          "x": 0.0503388340167171,
+          "y": 0.04997230349744104,
+          "z": 0.06630410221033224
+        },
+        "lambda_eff": {
+          "x": 1.1299592157450147,
+          "y": 1.149729141393681,
+          "z": 1.2000985758245135
+        },
+        "tortuosity": {
+          "x": 5.863899292225662,
+          "y": 7.959041516102154,
+          "z": 3.7922567391181032
+        }
+      },
+      "phase_fractions": {
+        "pore": 0.35065157750342935,
+        "active": 0.5300068587105624,
+        "cbd": 0.11934156378600823
+      }
+    }
+  }
+}

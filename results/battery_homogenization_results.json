@@ -1,0 +1,56 @@
+{
+  "solver_backend": "pumapy_finite_volume",
+  "phase_fractions": {
+    "electrolyte-filled pore": 0.34,
+    "active material": 0.54,
+    "carbon-binder domain": 0.12
+  },
+  "porosity": 0.34,
+  "puma_porosity": 0.34,
+  "directional_results": [
+    {
+      "direction": "x",
+      "connected_pore_fraction": 0.9691176470588235,
+      "tortuosity": 5.8239009271864575,
+      "D_eff_m2_s": 1.5178829637595894e-11,
+      "kappa_eff_S_m": 0.05838011399075344,
+      "sigma_eff_S_m": 0.052207054971441416,
+      "lambda_eff_W_m_K": 1.1622322037547195
+    },
+    {
+      "direction": "y",
+      "connected_pore_fraction": 0.9731617647058823,
+      "tortuosity": 6.39958875744659,
+      "D_eff_m2_s": 1.381338760199823e-11,
+      "kappa_eff_S_m": 0.05312841385383935,
+      "sigma_eff_S_m": 0.05114556739623352,
+      "lambda_eff_W_m_K": 1.15999970275441
+    },
+    {
+      "direction": "z",
+      "connected_pore_fraction": 0.9761029411764706,
+      "tortuosity": 4.3685926178218555,
+      "D_eff_m2_s": 2.023534985600821e-11,
+      "kappa_eff_S_m": 0.07782826867695465,
+      "sigma_eff_S_m": 0.06783262974218286,
+      "lambda_eff_W_m_K": 1.1998970656680932
+    }
+  ],
+  "through_thickness_inputs_for_1d_model": {
+    "direction": "z",
+    "D_eff_m2_s": 2.023534985600821e-11,
+    "kappa_eff_S_m": 0.07782826867695465,
+    "sigma_eff_S_m": 0.06783262974218286,
+    "lambda_eff_W_m_K": 1.1998970656680932,
+    "tortuosity": 4.3685926178218555,
+    "porosity": 0.34,
+    "connected_pore_fraction": 0.9761029411764706
+  },
+  "anisotropy_ratios_max_over_min": {
+    "D_eff": 1.4649085683428578,
+    "kappa_eff": 1.4649085683428578,
+    "sigma_eff": 1.3262660518881684,
+    "lambda_eff": 1.0343942871872702,
+    "tortuosity": 1.4649085683428575
+  }
+}

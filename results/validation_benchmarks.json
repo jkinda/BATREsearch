@@ -1,0 +1,123 @@
+{
+  "benchmark_source": {
+    "name": "NREL/NLR Battery Microstructure Library, NMC 1-UNCAL ternary segmented volume, CBD morphology omega=0.01",
+    "url": "https://www.nlr.gov/transportation/battery-microstructure-library-data",
+    "local_file": "data\\nrel_battery_microstructures\\nmc_1_uncal_withcbd_w001_binarized.tif",
+    "full_volume_shape": [
+      252,
+      252,
+      252
+    ],
+    "crop_shape": [
+      32,
+      32,
+      32
+    ],
+    "crop_phase_fractions": {
+      "pore": 0.5208740234375,
+      "active": 0.353118896484375,
+      "cbd": 0.126007080078125
+    }
+  },
+  "literature_envelope_validation": [
+    {
+      "case": "random_particle_packing",
+      "porosity": 0.34,
+      "tau_z": 11.213946196980057,
+      "tau_bruggeman": 1.7149858514250884,
+      "tau_vs_bruggeman": 6.5387980825974115,
+      "within_broad_literature_tau_2p5_to_30": true,
+      "sigma_z_S_m": 1.368660421462142,
+      "within_screening_electrode_conductivity_1e_minus2_to_1e2_S_m": true
+    },
+    {
+      "case": "calendered_compressed",
+      "porosity": 0.29575,
+      "tau_z": 18.219937143964877,
+      "tau_bruggeman": 1.8388132451298362,
+      "tau_vs_bruggeman": 9.908530511307248,
+      "within_broad_literature_tau_2p5_to_30": true,
+      "sigma_z_S_m": 1.459349998902181,
+      "within_screening_electrode_conductivity_1e_minus2_to_1e2_S_m": true
+    },
+    {
+      "case": "graded_porosity",
+      "porosity": 0.35025,
+      "tau_z": 3.2027892421122197,
+      "tau_bruggeman": 1.6897051510549954,
+      "tau_vs_bruggeman": 1.8954722604192247,
+      "within_broad_literature_tau_2p5_to_30": true,
+      "sigma_z_S_m": 0.0642807027113812,
+      "within_screening_electrode_conductivity_1e_minus2_to_1e2_S_m": true
+    }
+  ],
+  "calendering_trend_validation": {
+    "lower_porosity_after_calendering": true,
+    "higher_tortuosity_after_calendering": true,
+    "higher_electronic_conductivity_after_calendering": true,
+    "random_porosity": 0.34,
+    "calendered_porosity": 0.29575,
+    "random_tau_z": 11.213946196980057,
+    "calendered_tau_z": 18.219937143964877,
+    "random_sigma_z": 1.368660421462142,
+    "calendered_sigma_z": 1.459349998902181
+  },
+  "published_geometry_benchmark": {
+    "validation": {
+      "case": "nrel_nmc_1_uncal_with_cbd_w001_center_crop_32",
+      "porosity": 0.5208740234375,
+      "tau_z": 1.6535251651487886,
+      "tau_bruggeman": 1.3855865226386386,
+      "tau_vs_bruggeman": 1.1933756125167136,
+      "within_broad_literature_tau_2p5_to_30": false,
+      "sigma_z_S_m": 0.9366844580443738,
+      "within_screening_electrode_conductivity_1e_minus2_to_1e2_S_m": true
+    },
+    "phase_fractions": {
+      "pore": 0.5208740234375,
+      "active": 0.353118896484375,
+      "cbd": 0.126007080078125
+    },
+    "results": {
+      "solver_backend": "pumapy_finite_volume",
+      "phase_fractions": {
+        "electrolyte-filled pore": 0.5208740234375,
+        "active material": 0.353118896484375,
+        "carbon-binder domain": 0.126007080078125
+      },
+      "porosity": 0.5208740234375,
+      "puma_porosity": 0.5208740234375,
+      "connected_pore_fraction": 0.9945512069369581,
+      "connected_pore_fraction_by_direction": {
+        "x": 0.9945512069369581,
+        "y": 0.9947855636278415,
+        "z": 0.9945512069369581
+      },
+      "D_eff": {
+        "x": 6.048228294129188e-11,
+        "y": 9.380333626192001e-11,
+        "z": 8.190213789795202e-11
+      },
+      "kappa_eff": {
+        "x": 0.23262416515881496,
+        "y": 0.3607820625458462,
+        "z": 0.3150082226844309
+      },
+      "sigma_eff": {
+        "x": 0.47541060509636734,
+        "y": 0.9943387533895409,
+        "z": 0.9366844580443738
+      },
+      "lambda_eff": {
+        "x": 0.8998307075356123,
+        "y": 0.9077095975674697,
+        "z": 0.9031712494486994
+      },
+      "tortuosity": {
+        "x": 2.2391225910768724,
+        "y": 1.4437359212427867,
+        "z": 1.6535251651487886
+      }
+    }
+  }
+}

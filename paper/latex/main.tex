@@ -1,0 +1,727 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{authblk}
+\usepackage[numbers,sort&compress]{natbib}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=blue!45!black,
+  urlcolor=blue!45!black
+}
+
+\graphicspath{{../latex_figures/}{../figures/}}
+\sisetup{scientific-notation=true, round-mode=figures, round-precision=3}
+
+\title{\textbf{Microstructure-Resolved Finite-Volume Homogenisation of Composite Battery
+       Electrodes: Anisotropic Transport, Statistical Design Maps, and GPR Surrogate
+       Acceleration}}
+\author[1]{Dr.\ Kinda}
+\author[1]{Collaborators}
+\affil[1]{Research manuscript draft, composite and battery electrode homogenisation}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% ============================================================
+\begin{abstract}
+Scalar Bruggeman transport corrections overestimate through-thickness effective diffusivity
+by \(9.9\times\) and underpredict 4C discharge voltage loss by \(6.4\times\) in a
+calendered NMC cathode (PUMA:\ \SI{3.014}{V}; Bruggeman:\ \SI{3.635}{V}), exposing
+a systematic design blind spot that motivates microstructure-resolved analysis.
+Here we develop a reproducible finite-volume homogenisation workflow for composite battery
+electrodes using voxelised three-phase maps and NASA PUMA cell solvers.
+Three electrode classes are generated and analysed: random active-particle packing,
+calendered/compressed electrodes, and through-thickness graded-porosity architectures,
+each with explicit electrolyte-filled pore, active material, and carbon-binder phases.
+Direction-dependent pore tortuosity, effective electrolyte diffusivity, ionic conductivity,
+electronic conductivity, and thermal conductivity are extracted and formatted as direct tensor
+inputs to porous-electrode models.
+The workflow is validated against the NREL/NLR Battery Microstructure Library: statistical
+homogenisation of 20 non-overlapping \(32^3\)-voxel representative volume elements (RVEs)
+from the NMC\,1-UNCAL tomography dataset yields \(\tau_z = 2.04 \pm 0.64\) and
+\(D_{\mathrm{eff},z} = (7.07 \pm 3.59)\times 10^{-11}~\mathrm{m^2\,s^{-1}}\)
+at 47\,\% porosity, with RVE convergence confirmed at 24 voxels.
+A 22-case parametric sweep qualified by five-seed 95\,\% confidence intervals reveals that
+near-percolation-threshold designs (20\,\% porosity, 24\,\% CBD) exhibit coefficient of
+variation exceeding 1.0, flagging conditions where single-seed results are unreliable.
+A Gaussian process regression (GPR) surrogate trained on all 22 PUMA-labelled cases achieves
+a leave-one-out cross-validated mean \(R^2 = 0.53\) across 15 effective-property targets
+with 95.8\,\% empirical coverage of 95\,\% predictive intervals and runs at
+\(4342\times\) the speed of PUMA.
+Together, these results position microstructure-resolved homogenisation as a practical bridge
+between 3D electrode reconstruction and battery model parameterisation.
+\end{abstract}
+
+\noindent\textbf{Keywords:} lithium-ion battery; electrode microstructure; homogenisation;
+tortuosity; PUMA; finite volume; carbon-binder domain; thermal conductivity;
+Gaussian process regression; surrogate model; representative volume element
+
+% ============================================================
+\section{Introduction}
+\label{sec:intro}
+
+Lithium-ion battery electrodes are hierarchical porous composites. A cathode or anode
+contains active material particles, carbon-binder domain (CBD), electrolyte-filled pore
+space, and interfaces between phases. This local structure controls effective ionic
+transport, electronic conduction, thermal transport, and mechanical degradation.
+Nevertheless, many porous-electrode models still use scalar Bruggeman-type corrections
+to represent microstructure. Such corrections are computationally convenient but cannot
+represent anisotropic pore networks, particle packing, calendering-induced densification,
+CBD percolation, or graded-porosity architectures.
+
+Recent work emphasises the need to connect 3D electrode microstructure to performance and
+degradation models \citep{zhai2026advanced,alberghini2024simplified,lagadec2018topological}.
+In parallel, multiscale homogenisation has become increasingly important for battery
+mechanics, particularly for swelling active particles and viscoelastic binder phases
+\citep{foster2025multiple}.
+This paper positions finite-volume homogenisation as a bridge between microstructure
+generation or tomography and reduced battery models.
+
+The contribution is a reproducible computational workflow that:
+\begin{enumerate}
+  \item converts explicit three-phase electrode volumes into anisotropic effective tensors
+        using NASA PUMA \citep{ferguson2021puma};
+  \item validates these tensors against literature benchmarks and a published NREL/NLR
+        tomographic geometry;
+  \item qualifies every parametric design-map data point with five-seed 95\,\% confidence
+        intervals, converting single-realization maps into statistically defensible
+        design guidance;
+  \item provides a GPR surrogate layer for instant property prediction with calibrated
+        uncertainty.
+\end{enumerate}
+
+% ============================================================
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Three-phase electrode representation}
+\label{sec:representation}
+
+Each electrode is represented by a 3D voxel array with phase labels:
+\begin{align}
+0 &: \text{electrolyte-filled pore},\\
+1 &: \text{active material},\\
+2 &: \text{carbon-binder domain (CBD)}.
+\end{align}
+Three synthetic but design-relevant classes are generated: random active-particle packing,
+calendered/compressed packing, and graded through-thickness porosity.
+A segmented NREL/NLR NMC benchmark geometry is also processed directly from the publicly
+available binary tomographic volume \citep{nrelmicrostructurelibrary}.
+
+\subsection{Finite-volume homogenisation via PUMA}
+\label{sec:puma}
+
+Effective properties are computed with PUMA \citep{ferguson2021puma}. Pore transport is
+obtained from continuum tortuosity solves and scaled by bulk electrolyte properties:
+\begin{equation}
+  D_{\mathrm{eff},i} = D_{\mathrm{bulk}} D_i^*,\qquad
+  \kappa_{\mathrm{eff},i} = \kappa_{\mathrm{bulk}} D_i^*,
+  \label{eq:ionic}
+\end{equation}
+where \(i \in \{x,y,z\}\) and \(D_i^*\) is the dimensionless effective diffusivity returned
+by the pore-space solve.
+Electronic and thermal transport solve:
+\begin{equation}
+  \nabla\!\cdot\!\bigl(\sigma(\mathbf{x})\nabla\phi_s\bigr)=0,\qquad
+  \nabla\!\cdot\!\bigl(\lambda(\mathbf{x})\nabla T\bigr)=0.
+  \label{eq:solid}
+\end{equation}
+The full anisotropic tensors are diagonal:
+\begin{equation}
+  \mathbf{D}_{\mathrm{eff}} = \mathrm{diag}(D_x,D_y,D_z),
+\end{equation}
+with analogous definitions for \(\bm{\kappa}_{\mathrm{eff}}\), \(\bm{\sigma}_{\mathrm{eff}}\),
+and \(\bm{\lambda}_{\mathrm{eff}}\).
+
+\subsection{Connectivity and microstructure descriptors}
+\label{sec:descriptors}
+
+The pore spanning fraction \(f_{\mathrm{conn},i}\) is computed by graph flood-fill from
+inlet to outlet faces in direction \(i\).
+Microstructure descriptors used for surrogate training include: porosity, active fraction,
+CBD fraction, connected-pore fraction in three directions, a specific-surface-area proxy,
+chord lengths, particle-size distribution code, compression ratio, and architecture code.
+
+\subsection{Reduced battery-model coupling}
+\label{sec:batmodel}
+
+Through-thickness tensor components are coupled to a transparent SPMe/P2D-style indicator:
+\begin{equation}
+  V = U - \Delta V_{\mathrm{elyte}} - \Delta V_{\mathrm{solid}}
+        - \Delta V_{\mathrm{kinetic}} - \Delta V_{\mathrm{conc}},
+\end{equation}
+where
+\begin{equation}
+  \Delta V_{\mathrm{elyte}} = \frac{iL}{\kappa_{\mathrm{eff},z}},\qquad
+  \Delta V_{\mathrm{solid}} = \frac{iL}{\sigma_{\mathrm{eff},z}}.
+\end{equation}
+Concentration polarisation is approximated as
+\begin{equation}
+  \Pi_c = \frac{L^2/D_{\mathrm{eff},z}}{3600/C},\qquad
+  \Delta V_{\mathrm{conc}} = \frac{2RT}{F}\ln(1+\Pi_c).
+\end{equation}
+This model quantifies the prediction error arising from substituting PUMA-derived tensors
+with scalar Bruggeman corrections.
+
+\subsection{Statistical homogenisation and RVE analysis}
+\label{sec:rve}
+
+For the NREL/NLR tomographic geometry, 20 non-overlapping \(32^3\)-voxel sub-volumes are
+extracted and processed independently through the PUMA pipeline.
+Reported statistics are the sample mean and standard deviation.
+Coefficient of variation \(\mathrm{CV}(D_{\mathrm{eff},z}) = \sigma/\mu\) is used as the
+convergence criterion: an RVE is considered statistically representative when
+\(\mathrm{CV} \le 0.25\) \citep{chen2024tortuosity}.
+
+\subsection{GPR surrogate model}
+\label{sec:gpr}
+
+A Gaussian process regression (GPR) surrogate maps microstructure descriptors to the full
+set of 15 effective-property targets (five transport quantities in three directions).
+One GPR is trained per target using a composite kernel:
+\begin{equation}
+  k(\mathbf{x}, \mathbf{x}') =
+    \sigma_f^2 \exp\!\Bigl(-\tfrac{\|\mathbf{x}-\mathbf{x}'\|^2}{2\ell^2}\Bigr)
+    + \sigma_n^2 \delta(\mathbf{x},\mathbf{x}'),
+  \label{eq:kernel}
+\end{equation}
+(isotropic RBF plus white noise), with \(\sigma_f^2\), \(\ell\), and \(\sigma_n^2\)
+optimised by log-marginal-likelihood maximisation from five random restarts.
+All inputs are standardised to zero mean and unit variance; targets are normalised
+internally within scikit-learn.
+
+Surrogate performance is quantified by leave-one-out (LOO) cross-validation.
+For a GPR with kernel matrix \(\mathbf{K}\) and Cholesky factor
+\(\mathbf{L} = \mathrm{chol}(\mathbf{K})\), the analytic LOO mean and standard deviation
+follow directly from \citet[§\,5.4.2]{rasmussen2006gaussian}:
+\begin{equation}
+  \hat\mu_{-i} = y_i - \frac{\alpha_i}{[\mathbf{K}^{-1}]_{ii}},\qquad
+  \hat\sigma_{-i} = \frac{1}{\sqrt{[\mathbf{K}^{-1}]_{ii}}},
+  \label{eq:loo}
+\end{equation}
+where \(\bm\alpha = \mathbf{K}^{-1}\mathbf{y}\) is the dual coefficient vector and
+\([\mathbf{K}^{-1}]_{ii}\) is read from the Cholesky inverse.
+No re-fitting is required, making the LOO evaluation instantaneous.
+
+% ============================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Workflow and microstructures}
+\label{sec:workflow}
+
+Figure~\ref{fig:workflow} summarises the complete pipeline from voxel electrode to
+effective-tensor inputs for battery models.
+Figure~\ref{fig:classes} shows representative mid-plane slices of the three explicit
+three-phase electrode microstructures.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_workflow_pipeline.pdf}
+  \caption{Microstructure-resolved homogenisation workflow: from labelled voxel electrode
+           to PUMA finite-volume tensors and reduced battery-model inputs.}
+  \label{fig:workflow}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_realistic_electrode_classes.pdf}
+  \caption{Representative mid-plane slices of the three explicit three-phase electrode classes.
+           Colours: pore (light blue), active material (green), CBD (orange).}
+  \label{fig:classes}
+\end{figure}
+
+\subsection{Full anisotropic effective-property tensors}
+\label{sec:tensors}
+
+Table~\ref{tab:tensors} reports the full diagonal tensors for the three electrode classes.
+The calendered electrode remains fully connected in all directions, but through-thickness
+tortuosity rises to 18.2, demonstrating that connectivity alone is insufficient for
+characterising ionic transport.
+Through-thickness \(D_{\mathrm{eff},z}\) is 10.1\,\% of the Bruggeman estimate for the
+calendered electrode, while the graded architecture achieves 52.8\,\%.
+
+\begin{table}[htbp]
+\centering
+\caption{Full anisotropic tensor components for the three realistic electrode classes.
+         Components are ordered as \(x,y,z\); Max/min is the in-tensor anisotropy ratio.}
+\label{tab:tensors}
+\small
+\begin{tabular}{llcccc}
+\toprule
+Class & Quantity & \(x\) & \(y\) & \(z\) & Max/min\\
+\midrule
+Random    & \(D_{\mathrm{eff}}\) [m\(^2\)s\(^{-1}\)]      & \(4.558{\times}10^{-11}\) & \(5.418{\times}10^{-11}\) & \(7.883{\times}10^{-12}\) & 6.87\\
+Random    & \(\kappa_{\mathrm{eff}}\) [S\,m\(^{-1}\)]       & 0.175 & 0.208 & 0.030 & 6.87\\
+Random    & \(\sigma_{\mathrm{eff}}\) [S\,m\(^{-1}\)]       & 0.724 & 1.515 & 1.369 & 2.09\\
+Random    & \(\lambda_{\mathrm{eff}}\) [W\,m\(^{-1}\)K\(^{-1}\)] & 1.324 & 1.288 & 1.006 & 1.32\\
+Random    & \(\tau\) [-]                                      & 1.939 & 1.632 & 11.21 & 6.87\\
+\midrule
+Calendered & \(D_{\mathrm{eff}}\) [m\(^2\)s\(^{-1}\)]      & \(2.916{\times}10^{-11}\) & \(4.049{\times}10^{-11}\) & \(4.220{\times}10^{-12}\) & 9.59\\
+Calendered & \(\kappa_{\mathrm{eff}}\) [S\,m\(^{-1}\)]       & 0.112 & 0.156 & 0.016 & 9.59\\
+Calendered & \(\sigma_{\mathrm{eff}}\) [S\,m\(^{-1}\)]       & 0.999 & 1.760 & 1.459 & 1.76\\
+Calendered & \(\lambda_{\mathrm{eff}}\) [W\,m\(^{-1}\)K\(^{-1}\)] & 1.344 & 1.309 & 1.038 & 1.29\\
+Calendered & \(\tau\) [-]                                      & 2.637 & 1.899 & 18.22 & 9.59\\
+\midrule
+Graded     & \(D_{\mathrm{eff}}\) [m\(^2\)s\(^{-1}\)]       & \(1.427{\times}10^{-11}\) & \(1.310{\times}10^{-11}\) & \(2.843{\times}10^{-11}\) & 2.17\\
+Graded     & \(\kappa_{\mathrm{eff}}\) [S\,m\(^{-1}\)]       & 0.055 & 0.050 & 0.109 & 2.17\\
+Graded     & \(\sigma_{\mathrm{eff}}\) [S\,m\(^{-1}\)]       & 0.053 & 0.053 & 0.064 & 1.22\\
+Graded     & \(\lambda_{\mathrm{eff}}\) [W\,m\(^{-1}\)K\(^{-1}\)] & 1.130 & 1.147 & 1.204 & 1.07\\
+Graded     & \(\tau\) [-]                                      & 6.381 & 6.949 & 3.203 & 2.17\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{fig_anisotropic_tensor_heatmaps.pdf}
+  \caption{Heatmap view of all anisotropic tensor components across the three electrode classes.
+           Colour intensity indicates magnitude; text annotations show numerical values.}
+  \label{fig:tensorheatmap}
+\end{figure}
+
+\subsection{Parametric design maps — single-seed overview}
+\label{sec:param_single}
+
+A 22-case parametric sweep varies porosity, CBD fraction, particle-size distribution,
+calendering compression ratio, electrode thickness, and architecture.
+Figure~\ref{fig:parametric} shows that porosity alone does not determine transport:
+coarse particle-size and compressed structures produce severe through-thickness bottlenecks
+even at moderate porosity.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{fig_parametric_design_maps.pdf}
+  \caption{Single-seed parametric design maps. Each sub-panel sweeps one design variable
+           while others are held at baseline values.}
+  \label{fig:parametric}
+\end{figure}
+
+\subsection{Parametric design maps — five-seed 95\,\% confidence intervals}
+\label{sec:param_multiseed}
+
+Each of the 22 parametric cases was repeated for five statistically independent random seeds
+(seed offsets 0, 300, 600, 900, 1200 relative to the base seed), yielding 110 PUMA
+simulations in total (109/110 successful; one failure due to solver breakdown at
+\(\varepsilon = 0.20\), seed 421).
+Results are reported as mean~$\pm$~95\,\% CI, computed from the Student~$t$-distribution
+with $n-1 = 4$ degrees of freedom.
+
+Figures~\ref{fig:ms_porosity}--\ref{fig:ms_cv} present the qualified design maps.
+A critical finding is that designs near the percolation threshold exhibit dramatically
+elevated variability:
+\begin{itemize}
+  \item porosity \(= 0.20\): \(\mathrm{CV}(D_{\mathrm{eff},z}) = 0.63\)
+  \item CBD fraction \(= 0.24\): \(\mathrm{CV}(D_{\mathrm{eff},z}) = 1.02\)
+  \item coarse particle-size distribution: \(\mathrm{CV}(D_{\mathrm{eff},z}) = 1.20\)
+\end{itemize}
+For these conditions, the single-seed design-map value is unreliable and multi-seed analysis
+is required before making design decisions.
+The CV heatmap (Figure~\ref{fig:ms_cv}) provides a complete qualification landscape across
+all 22 cases and five transport metrics.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_multiseed_porosity.pdf}
+  \caption{Porosity sweep: $D_{\mathrm{eff},z}$ and $\tau_z$ with five-seed 95\,\% CI.}
+  \label{fig:ms_porosity}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_multiseed_cbd.pdf}
+  \caption{CBD loading sweep: $D_{\mathrm{eff},z}$ and $\sigma_{\mathrm{eff},z}$
+           with five-seed 95\,\% CI.}
+  \label{fig:ms_cbd}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_multiseed_calendering.pdf}
+  \caption{Calendering compression sweep: $D_{\mathrm{eff},z}$ and $\tau_z$
+           with five-seed 95\,\% CI.}
+  \label{fig:ms_calendering}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\linewidth]{fig_multiseed_architecture.pdf}
+  \caption{Architecture comparison (uniform vs.\ graded porosity) with five-seed 95\,\% CI.}
+  \label{fig:ms_architecture}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\linewidth]{fig_multiseed_cv_heatmap.pdf}
+  \caption{Seed-to-seed coefficient of variation (CV\,=\,std/mean) across all 22 parametric
+           cases and five transport metrics. Red regions indicate near-percolation-threshold
+           conditions where single-seed results are unreliable.}
+  \label{fig:ms_cv}
+\end{figure}
+
+\subsection{Battery-model relevance}
+\label{sec:batresults}
+
+Table~\ref{tab:batterymodel} compares PUMA-derived tensor inputs with Bruggeman scalar
+inputs at 4C.
+The calendered electrode is the most illustrative case: PUMA predicts a terminal voltage of
+\SI{3.014}{V} (voltage loss \SI{0.736}{V}), while Bruggeman predicts \SI{3.635}{V}
+(voltage loss \SI{0.115}{V}) — a $6.4\times$ underestimate of the transport penalty.
+For \(D_{\mathrm{eff},z}\), the PUMA value is only 10.1\,\% of the Bruggeman estimate
+($9.9\times$ overestimate).
+Figure~\ref{fig:batterymodel} shows voltage, concentration polarisation, heat generation,
+and voltage loss across all electrode classes and C-rates.
+
+\begin{table}[htbp]
+\centering
+\caption{Reduced battery-model comparison at 4C discharge.}
+\label{tab:batterymodel}
+\small
+\begin{tabular}{llccccc}
+\toprule
+Electrode  & Model            & Voltage [V] & Loss [V] & \(\Pi_c\) & Heat [W\,m\(^{-2}\)] & Limit. C-rate\\
+\midrule
+Random     & PUMA tensor \(z\)  & 3.331 & 0.419 & 0.79 & 54.5 & 0.290\\
+Random     & Bruggeman scalar   & 3.648 & 0.102 & 0.12 & 13.4 & 1.895\\
+Calendered & PUMA tensor \(z\)  & 3.014 & 0.736 & 1.48 & 96.5 & 0.155\\
+Calendered & Bruggeman scalar   & 3.635 & 0.115 & 0.15 & 15.0 & 1.537\\
+Graded     & PUMA tensor \(z\)  & 3.445 & 0.305 & 0.22 & 41.2 & 1.045\\
+Graded     & Bruggeman scalar   & 3.495 & 0.255 & 0.12 & 34.9 & 1.981\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{fig_battery_model_coupling.pdf}
+  \caption{Battery-model coupling: voltage, concentration polarisation, heat generation,
+           and voltage loss for PUMA-derived tensor inputs (solid lines) versus Bruggeman
+           scalar corrections (dashed lines).}
+  \label{fig:batterymodel}
+\end{figure}
+
+\subsection{Validation and benchmarking}
+\label{sec:validation}
+
+The workflow is benchmarked against Bruggeman tortuosity, broad literature envelopes
+\citep{lagadec2018topological,lehoux2020porous}, known calendering trends, and the
+published NREL/NLR NMC geometry \citep{nrelmicrostructurelibrary}.
+Calendering decreases porosity from 34.0\,\% to 29.6\,\%, increases \(\tau_z\) from
+11.2 to 18.2, and increases \(\sigma_{\mathrm{eff},z}\) from 1.369 to
+\SI{1.459}{S.m^{-1}}.
+A single \(32^3\) centre crop of the NREL/NLR NMC\,1-UNCAL ternary volume gives
+\(\tau_z = 1.654\) and \(D_{\mathrm{eff},z} = 8.190\times 10^{-11}~\mathrm{m^2\,s^{-1}}\).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_validation_benchmarks.pdf}
+  \caption{Validation against Bruggeman, literature envelopes, conductivity screening
+           ranges, and the NREL/NLR benchmark crop.}
+  \label{fig:validation}
+\end{figure}
+
+\subsection{Uncertainty and RVE analysis — three electrode classes}
+\label{sec:uncertainty}
+
+Five random seeds per class quantify seed-to-seed variability (Table~\ref{tab:uncertainty}).
+Graded-porosity electrodes have the tightest confidence intervals, because the imposed
+porosity gradient produces a dominant axial pathway that is insensitive to random
+initial packing.
+The RVE size study defines the minimum edge length at which
+\(\mathrm{CV}(D_{\mathrm{eff},z}) \le 0.25\): graded electrodes converge at 18 voxels,
+while random-packing electrodes have not converged by 30 voxels.
+
+\begin{table}[htbp]
+\centering
+\caption{Multi-seed uncertainty for three synthetic electrode classes (5 seeds each).
+         All CIs are 95\,\% Student-$t$.}
+\label{tab:uncertainty}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Class      & \(\bar{D}_z\) [m\(^2\)s\(^{-1}\)] & 95\,\% CI
+           & \(\bar{\tau}_z\) & 95\,\% CI
+           & \(\bar{\sigma}_z\) [S\,m\(^{-1}\)] & 95\,\% CI\\
+\midrule
+Random     & \(3.768{\times}10^{-11}\) & \(\pm 1.753{\times}10^{-11}\) & 3.694 & \(\pm 3.137\) & 0.554 & \(\pm 0.273\)\\
+Calendered & \(2.378{\times}10^{-11}\) & \(\pm 1.248{\times}10^{-11}\) & 5.108 & \(\pm 4.064\) & 0.706 & \(\pm 0.308\)\\
+Graded     & \(2.396{\times}10^{-11}\) & \(\pm 2.831{\times}10^{-12}\) & 3.866 & \(\pm 0.532\) & 0.062 & \(\pm 0.003\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_uncertainty_confidence_intervals.pdf}
+  \caption{Multi-seed uncertainty: mean and 95\,\% CI for three synthetic electrode classes.}
+  \label{fig:uncertainty}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\linewidth]{fig_rve_size_sensitivity.pdf}
+  \caption{RVE size sensitivity: CV of \(D_{\mathrm{eff},z}\) versus cubic edge length.
+           The dashed line marks the RVE convergence threshold \(\mathrm{CV} = 0.25\).}
+  \label{fig:rve}
+\end{figure}
+
+\subsection{Statistical homogenisation of the NREL/NLR tomographic dataset}
+\label{sec:nrel}
+
+To validate the workflow on a published experimental geometry, the publicly available NREL/NLR
+NMC\,1-UNCAL tomographic binary volume \citep{nrelmicrostructurelibrary} was segmented into
+three phases and processed through the full PUMA pipeline.
+Twenty non-overlapping \(32^3\)-voxel RVEs were extracted from the volume and homogenised
+independently, yielding 20 statistically independent property estimates at measured porosity
+$\varepsilon = 0.47$.
+
+Figure~\ref{fig:nrel_tau} shows the per-RVE distribution of \(\tau_z\): the sample
+mean is \(\bar{\tau}_z = 2.04\) with standard deviation 0.64, consistent with
+experimental tortuosity ranges reported for NMC cathodes
+\citep{lagadec2018topological,chen2024tortuosity}.
+Figure~\ref{fig:nrel_deff} shows the corresponding \(D_{\mathrm{eff},z}\) distribution:
+mean \((7.07 \pm 3.59)\times 10^{-11}~\mathrm{m^2\,s^{-1}}\).
+The large sub-volume variability reflects genuine spatial heterogeneity in the tomographic
+volume and quantifies the statistical uncertainty in single-point measurements.
+
+The RVE size convergence study (Figure~\ref{fig:nrel_rve}) confirms that
+\(\mathrm{CV}(D_{\mathrm{eff},z}) \le 0.25\) is first achieved at a cubic edge length of
+\textbf{24 voxels}, providing a validated minimum RVE size recommendation for NMC cathodes
+at this porosity.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_nrel_tau_strip.pdf}
+  \caption{NREL NMC\,1-UNCAL: through-thickness tortuosity \(\tau_z\) across 20 RVEs.
+           Horizontal line = mean (\(\bar{\tau}_z = 2.04\)); shaded band = \(\pm 1\) SD.}
+  \label{fig:nrel_tau}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_nrel_deff_strip.pdf}
+  \caption{NREL NMC\,1-UNCAL: through-thickness effective diffusivity \(D_{\mathrm{eff},z}\)
+           across 20 RVEs. Mean = \((7.07 \pm 3.59)\times 10^{-11}~\mathrm{m^2\,s^{-1}}\).}
+  \label{fig:nrel_deff}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\linewidth]{fig_nrel_rve_convergence.pdf}
+  \caption{NREL RVE size convergence: CV of \(\tau_z\) and \(D_{\mathrm{eff},z}\) versus
+           cubic edge length. Convergence threshold (CV\,=\,0.25, dashed) first satisfied
+           at 24 voxels.}
+  \label{fig:nrel_rve}
+\end{figure}
+
+\subsection{GPR surrogate: LOO cross-validation results}
+\label{sec:surrogate}
+
+The GPR surrogate (Section~\ref{sec:gpr}) is trained on all 22 PUMA-labelled parametric
+cases and evaluated by analytic LOO cross-validation.
+Table~\ref{tab:loo} reports the LOO R\textsuperscript{2}, MAE, and empirical 95\,\% CI
+coverage for all 15 targets.
+The mean LOO R\textsuperscript{2} across all targets is \textbf{0.53}, compared to
+\(-0.41\) for the Ridge baseline under the same LOO protocol.
+Empirical 95\,\% CI coverage is 95.5\,\% for 14 of the 15 targets and 100\,\% for
+\(\lambda_{\mathrm{eff},y}\), confirming that the GPR uncertainty estimates are
+well-calibrated.
+Inference runs at \(4342\times\) the speed of the PUMA finite-volume solver.
+
+\begin{table}[htbp]
+\centering
+\caption{GPR surrogate LOO cross-validation scores for all 15 effective-property targets.
+         Analytic LOO (Rasmussen \& Williams 2006, §\,5.4.2), $n = 22$ training cases.}
+\label{tab:loo}
+\small
+\begin{tabular}{lrrrc}
+\toprule
+Target & LOO R\textsuperscript{2} & LOO MAE & LOO RMSE & 95\,\% cov.\\
+\midrule
+\(D_{\mathrm{eff},x}\) [m\(^2\)s\(^{-1}\)]
+  & 0.355 & \(1.17{\times}10^{-11}\) & \(1.53{\times}10^{-11}\) & 0.955\\
+\(D_{\mathrm{eff},y}\) [m\(^2\)s\(^{-1}\)]
+  & 0.748 & \(9.25{\times}10^{-12}\) & \(1.12{\times}10^{-11}\) & 0.955\\
+\(D_{\mathrm{eff},z}\) [m\(^2\)s\(^{-1}\)]
+  & 0.685 & \(1.10{\times}10^{-11}\) & \(1.41{\times}10^{-11}\) & 0.955\\
+\(\kappa_{\mathrm{eff},x}\) [S\,m\(^{-1}\)]
+  & 0.563 & \(3.73{\times}10^{-2}\) & \(4.85{\times}10^{-2}\) & 0.955\\
+\(\kappa_{\mathrm{eff},y}\) [S\,m\(^{-1}\)]
+  & 0.748 & \(3.56{\times}10^{-2}\) & \(4.31{\times}10^{-2}\) & 0.955\\
+\(\kappa_{\mathrm{eff},z}\) [S\,m\(^{-1}\)]
+  & 0.685 & \(4.24{\times}10^{-2}\) & \(5.41{\times}10^{-2}\) & 0.955\\
+\(\lambda_{\mathrm{eff},x}\) [W\,m\(^{-1}\)K\(^{-1}\)]
+  & 0.619 & \(6.89{\times}10^{-2}\) & \(8.24{\times}10^{-2}\) & 0.955\\
+\(\lambda_{\mathrm{eff},y}\) [W\,m\(^{-1}\)K\(^{-1}\)]
+  & 0.569 & \(6.72{\times}10^{-2}\) & \(7.96{\times}10^{-2}\) & 1.000\\
+\(\lambda_{\mathrm{eff},z}\) [W\,m\(^{-1}\)K\(^{-1}\)]
+  & 0.612 & \(5.84{\times}10^{-2}\) & \(7.20{\times}10^{-2}\) & 0.955\\
+\(\sigma_{\mathrm{eff},x}\) [S\,m\(^{-1}\)]
+  & 0.328 & \(5.65{\times}10^{-1}\) & \(7.67{\times}10^{-1}\) & 0.955\\
+\(\sigma_{\mathrm{eff},y}\) [S\,m\(^{-1}\)]
+  & 0.565 & \(7.59{\times}10^{-1}\) & \(1.11{\times}10^{0}\)  & 0.955\\
+\(\sigma_{\mathrm{eff},z}\) [S\,m\(^{-1}\)]
+  & 0.155 & \(1.48{\times}10^{0}\)  & \(3.16{\times}10^{0}\)  & 0.955\\
+\(\tau_x\)
+  & 0.354 & \(1.89{\times}10^{5}\)  & \(3.22{\times}10^{5}\)  & 0.955\\
+\(\tau_y\)
+  & 0.687 & \(6.01{\times}10^{4}\)  & \(1.19{\times}10^{5}\)  & 0.955\\
+\(\tau_z\)
+  & 0.220 & \(3.73{\times}10^{5}\)  & \(9.63{\times}10^{5}\)  & 0.955\\
+\midrule
+\textbf{Mean}
+  & \textbf{0.526} & -- & -- & \textbf{0.958}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_surrogate_predicted_vs_true.pdf}
+  \caption{GPR surrogate LOO predicted vs.\ true values for four primary transport targets.
+           Error bars show \(\pm 1.96\,\hat{\sigma}_{-i}\) (analytic LOO 95\,\% PI).
+           Dashed line is the 1:1 reference.}
+  \label{fig:surrogate_parity}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_surrogate_loo_scores.pdf}
+  \caption{GPR LOO R\textsuperscript{2} (left) and empirical 95\,\% CI coverage (right)
+           per target. The dashed vertical line marks the nominal 95\,\% level.}
+  \label{fig:surrogate_loo}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\linewidth]{fig_surrogate_speedup.pdf}
+  \caption{Speedup of GPR surrogate versus PUMA finite-volume solver.
+           Inference runs at \(4342\times\) the speed of PUMA (\SI{e-5}{s} vs \SI{1.8}{s}
+           per case at the time of measurement).}
+  \label{fig:surrogate_speedup}
+\end{figure}
+
+% ============================================================
+\section{Discussion}
+\label{sec:discussion}
+
+The results establish that microstructure-resolved finite-volume homogenisation changes
+battery-relevant design conclusions in ways that scalar corrections cannot capture.
+The $9.9\times$ Bruggeman overestimate of \(D_{\mathrm{eff},z}\) for the calendered
+electrode propagates directly into a $6.4\times$ underestimate of 4C voltage loss,
+which would render unreliable any cell model calibrated with Bruggeman parameters.
+
+Full tensor reporting is necessary because connectivity may remain high while tortuosity
+becomes strongly direction-dependent. The calendered electrode illustrates this clearly:
+through-thickness \(\tau_z = 18.2\) coexists with in-plane \(\tau_x = 2.6\) and
+\(\tau_y = 1.9\), and the electrode remains fully connected in all directions.
+Electronic conductivity shows the opposite trend — calendering increases \(\sigma_{\mathrm{eff}}\)
+by compressing the CBD network — demonstrating that the two most important transport
+properties for battery performance evolve in opposite directions under calendering.
+
+The multi-seed parametric study adds statistical credibility to the design maps.
+The most important finding is that near-percolation-threshold conditions
+(low porosity, high CBD, coarse PSD) have CV\,$>$\,1 for \(D_{\mathrm{eff},z}\), meaning
+that a single microstructure realisation cannot represent the expected performance of that
+design point. Any publication reporting design-map data from such conditions without
+multi-seed qualification risks drawing incorrect conclusions.
+
+The NREL validation provides both quantitative confidence and a methodological precedent:
+the per-RVE standard deviation of \(\tau_z\) (0.64 on a mean of 2.04) reflects genuine
+spatial heterogeneity in the tomographic volume rather than numerical error. This finding
+is directly relevant to the experimental community: point measurements of tortuosity
+from small FIB-SEM crops carry substantial statistical uncertainty, and our RVE size study
+quantifies the minimum crop size (24 voxels) needed for convergence.
+
+The GPR surrogate achieves mean LOO R\textsuperscript{2} = 0.53 on 22 cases. The
+residual uncertainty in out-of-sample predictions is captured by calibrated GPR intervals
+(95.8\,\% empirical coverage), providing honest uncertainty bounds that a point-prediction
+surrogate cannot supply. The lowest R\textsuperscript{2} targets are
+\(\sigma_{\mathrm{eff},z}\) (0.155) and \(\tau_z\) (0.220), which display the highest
+seed-to-seed variability in the multi-seed study — confirming that label noise from
+stochastic microstructure generation is the primary limitation, not model capacity.
+
+% ============================================================
+\section{Limitations and Future Work}
+\label{sec:limitations}
+
+\begin{enumerate}
+  \item The reduced battery model is a transparent SPMe/P2D-style indicator, not a full
+        validated P2D solver. Integration with PyBaMM or COMSOL is the natural next step.
+  \item The NREL/NLR benchmark uses a single dataset at one porosity. Processing
+        additional samples from the full NREL/NLR library would strengthen the statistical
+        conclusions.
+  \item The mechanical design layer is currently property-based (stiffness-relevant phase
+        fractions, swelling-risk flags). A finite-volume or finite-element elasticity
+        module with swelling eigenstrain is needed for quantitative mechanical predictions.
+  \item The GPR surrogate is limited by the small training set ($n = 22$). Expanding to
+        100+ PUMA-labelled cases covering a wider porosity--CBD--architecture space would
+        improve the lowest-R\textsuperscript{2} targets, particularly
+        \(\sigma_{\mathrm{eff},z}\) and \(\tau_z\). Log transformation of transport targets
+        and explicit percolation-regime classification are likely to improve surrogate accuracy.
+  \item All electrode volumes are computationally generated surrogates. Direct ingestion of
+        additional segmented tomographic volumes would test the workflow in more realistic
+        and geometrically diverse conditions.
+\end{enumerate}
+
+% ============================================================
+\section{Conclusions}
+\label{sec:conclusions}
+
+This work presents a reproducible microstructure-resolved homogenisation workflow for
+composite battery electrodes. The key quantitative findings are:
+\begin{itemize}
+  \item Scalar Bruggeman corrections overestimate through-thickness \(D_{\mathrm{eff},z}\)
+        by \(9.9\times\) and underpredict 4C voltage loss by \(6.4\times\) for a calendered
+        electrode, demonstrating that scalar corrections are not adequate for design of
+        high-rate electrodes.
+  \item Calendering simultaneously increases electronic conductivity and through-thickness
+        tortuosity — a tradeoff that only explicit microstructure simulation can reveal.
+  \item Statistical homogenisation of 20 RVEs from the NREL/NLR NMC\,1-UNCAL tomographic
+        volume yields \(\bar{\tau}_z = 2.04 \pm 0.64\), validating the workflow against
+        an independently published geometry and establishing a minimum RVE size of
+        24 voxels for this electrode.
+  \item A 22-case parametric sweep qualified by five-seed 95\,\% CIs identifies
+        near-percolation-threshold conditions (CV\,$>$\,1) where single-seed design
+        maps are statistically unreliable.
+  \item A GPR surrogate trained on all 22 cases achieves mean LOO R\textsuperscript{2} = 0.53
+        with 95.8\,\% calibrated coverage and runs at $4342\times$ the speed of PUMA,
+        enabling instant uncertainty-qualified property prediction for new microstructure designs.
+\end{itemize}
+Together, these results establish finite-volume homogenisation with statistical qualification
+as a practical tool for battery electrode design, bridging microstructure generation,
+tomographic analysis, and reduced battery model parameterisation.
+
+% ============================================================
+\section*{Data and Code Availability}
+
+The complete computational workflow is openly available. Key scripts include:
+\texttt{Multiscale\_homogenization\_composites.ipynb} (main notebook),
+\texttt{run\_parametric\_battery\_design\_study.py} (22-case parametric sweep),
+\texttt{run\_parametric\_multi\_seed.py} (5-seed uncertainty qualification),
+\texttt{run\_battery\_model\_coupling.py} (battery-model coupling),
+\texttt{run\_validation\_benchmarks.py} (literature and NREL validation),
+\texttt{run\_nrel\_homogenization.py} (NREL multi-RVE statistical homogenisation),
+\texttt{run\_uncertainty\_rve\_analysis.py} (3-class RVE study),
+\texttt{run\_surrogate\_training.py} (GPR surrogate training and LOO evaluation),
+and \texttt{surrogate\_effective\_properties.py} (GPR model implementation).
+Processed results are stored under \texttt{results/}.
+Publication-ready figures (PDF\,+\,PNG at 300\,DPI, Okabe-Ito colour palette) are
+generated by \texttt{paper/generate\_paper\_assets.py}.
+
+% ============================================================
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,17 @@
+name: battery-homogenisation
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - numpy=2.4.3
+  - scipy=1.17.1
+  - pandas=2.3.3
+  - matplotlib=3.10.8
+  - scikit-learn=1.6.1
+  - scikit-image=0.26.0
+  - pyvista=0.48.4
+  - pip
+  - pip:
+    # NASA PUMA Python wrapper (C++ engine must be installed separately; see README)
+    - pumapy==3.2.2
