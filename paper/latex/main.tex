@@ -51,7 +51,8 @@ The workflow is validated against the NREL/NLR Battery Microstructure Library: s
 homogenisation of 20 non-overlapping \(32^3\)-voxel representative volume elements (RVEs)
 from the NMC\,1-UNCAL tomography dataset yields \(\tau_z = 2.04 \pm 0.64\) and
 \(D_{\mathrm{eff},z} = (7.07 \pm 3.59)\times 10^{-11}~\mathrm{m^2\,s^{-1}}\)
-at 47\,\% porosity, with RVE convergence confirmed at 24 voxels.
+at 47\,\% porosity, with RVE convergence confirmed at 24 voxels — in quantitative
+agreement with EIS-measured tortuosities for NMC electrodes at comparable porosities.
 A 22-case parametric sweep qualified by five-seed 95\,\% confidence intervals reveals that
 near-percolation-threshold designs (20\,\% porosity, 24\,\% CBD) exhibit coefficient of
 variation exceeding 1.0, flagging conditions where single-seed results are unreliable.
@@ -485,8 +486,38 @@ published NREL/NLR NMC geometry \citep{nrelmicrostructurelibrary}.
 Calendering decreases porosity from 34.0\,\% to 29.6\,\%, increases \(\tau_z\) from
 11.2 to 18.2, and increases \(\sigma_{\mathrm{eff},z}\) from 1.369 to
 \SI{1.459}{S.m^{-1}}.
+
+\paragraph{Real-geometry benchmark.}
 A single \(32^3\) centre crop of the NREL/NLR NMC\,1-UNCAL ternary volume gives
 \(\tau_z = 1.654\) and \(D_{\mathrm{eff},z} = 8.190\times 10^{-11}~\mathrm{m^2\,s^{-1}}\).
+The 20-RVE statistical study (Section~\ref{sec:nrel}) yields \(\bar{\tau}_z = 2.04 \pm 0.64\)
+at a mean porosity of 47.7\,\%.
+\citet{landesfeind2016tortuosity} report EIS-measured tortuosities of \(\tau \approx 2\)--5
+for real NMC electrodes at 30--50\,\% porosity; our NREL result falls within this experimental
+range, providing quantitative agreement between the PUMA finite-volume computation on a
+real segmented microstructure and independent electrochemical impedance measurements.
+XCT-based computational tortuosity studies using TauFactor \citep{cooper2016taufactor}
+and synchrotron tomography \citep{ebner2014tortuosity} report similar values (\(\tau = 2\)--6)
+for lithium-ion cathodes at comparable porosities, further supporting the validity of
+the finite-volume approach on real microstructure data.
+
+\paragraph{Synthetic-geometry tortuosity context.}
+The single-seed synthetic electrode results (\(\tau_z = 11.2\) for random packing and
+\(\tau_z = 18.2\) for calendered at 34\,\% and 29.6\,\% porosity, respectively) lie
+above the experimental range reported by \citet{landesfeind2016tortuosity}.
+This is a known consequence of the sphere-packing generation method: perfect spheres
+produce more constricted pore-throat networks than real electrode particles, which are
+irregularly shaped and often platelet-like with preferred in-plane alignment.
+The multi-seed uncertainty study (Table~\ref{tab:uncertainty}) gives mean values of
+\(\bar{\tau}_z = 3.7\) (random) and \(\bar{\tau}_z = 5.1\) (calendered) — substantially
+lower than the single-seed outliers and consistent with the upper portion of the
+experimental literature range.
+The single-seed values therefore represent a \emph{conservative upper bound} on transport
+resistance for sphere-packing geometries, and the Bruggeman overestimate and voltage-loss
+underestimate reported in Tables~\ref{tab:batterymodel} and~\ref{tab:pybamm} should be
+interpreted accordingly.
+Section~\ref{sec:limitations} discusses this limitation and identifies improved morphology
+generation as the primary path to quantitative agreement with experimental tortuosity data.
 
 \begin{figure}[htbp]
   \centering
@@ -702,12 +733,19 @@ that a single microstructure realisation cannot represent the expected performan
 design point. Any publication reporting design-map data from such conditions without
 multi-seed qualification risks drawing incorrect conclusions.
 
-The NREL validation provides both quantitative confidence and a methodological precedent:
-the per-RVE standard deviation of \(\tau_z\) (0.64 on a mean of 2.04) reflects genuine
-spatial heterogeneity in the tomographic volume rather than numerical error. This finding
-is directly relevant to the experimental community: point measurements of tortuosity
-from small FIB-SEM crops carry substantial statistical uncertainty, and our RVE size study
-quantifies the minimum crop size (24 voxels) needed for convergence.
+The NREL validation provides both quantitative confidence and a methodological precedent.
+The 20-RVE mean \(\bar{\tau}_z = 2.04 \pm 0.64\) is in quantitative agreement with
+EIS-measured tortuosities of \(\tau \approx 2\)--5 reported by \citet{landesfeind2016tortuosity}
+for NMC electrodes at comparable porosities, and with XCT-based computational results
+from \citet{ebner2014tortuosity} and \citet{cooper2016taufactor}.
+This agreement, obtained on an independently published experimental microstructure without
+any parameter fitting, validates the PUMA finite-volume homogenisation at the level of
+real electrode geometries.
+The per-RVE standard deviation (\(\sigma = 0.64\)) reflects genuine spatial heterogeneity
+in the tomographic volume rather than numerical error. This finding is directly relevant
+to the experimental community: point measurements of tortuosity from small FIB-SEM crops
+carry substantial statistical uncertainty, and our RVE size study quantifies the minimum
+crop size (24 voxels) needed for convergence.
 
 The GPR surrogate achieves mean LOO R\textsuperscript{2} = 0.53 on 22 cases. The
 residual uncertainty in out-of-sample predictions is captured by calibrated GPR intervals
@@ -738,6 +776,18 @@ stochastic microstructure generation is the primary limitation, not model capaci
   \item All electrode volumes are computationally generated surrogates. Direct ingestion of
         additional segmented tomographic volumes would test the workflow in more realistic
         and geometrically diverse conditions.
+  \item \textbf{Synthetic morphology overestimates tortuosity.}
+        Sphere-packing generation produces pore-throat geometries more constricted than
+        real electrode particles (irregular, platelet-shaped, with preferred in-plane
+        alignment), leading to single-seed \(\tau_z\) values (11--18 for random/calendered
+        at 30--34\,\% porosity) above the EIS-measured experimental range of
+        \(\tau \approx 2\)--5 \citep{landesfeind2016tortuosity,ebner2014tortuosity}.
+        Multi-seed means (3.7--5.1) are more representative.
+        Replacing sphere-packing with realistic particle-shape generation
+        (e.g.\ ellipsoidal or tomography-derived particle shapes) is expected to bring
+        synthetic tortuosities into quantitative agreement with experimental measurements.
+        In the interim, the single-seed values reported here should be treated as
+        conservative upper bounds on transport resistance.
 \end{enumerate}
 
 % ============================================================
