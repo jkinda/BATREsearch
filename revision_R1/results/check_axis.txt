@@ -1,0 +1,3 @@
+nmc-1-cal-blackisporepluscbd extent um by axis [127.3, 238.6, 240.2] library coating thickness 129 | pore-profile std by axis [0.0133, 0.0146, 0.0123]
+nmc-1-uncal-blackisporepluscbd extent um by axis [146.0, 231.1, 243.8] library coating thickness 160 | pore-profile std by axis [0.0214, 0.0183, 0.0136]
+nmc-2-uncal-blackisporepluscbd extent um by axis [107.8, 247.0, 256.9] library coating thickness 140 | pore-profile std by axis [0.0145, 0.018, 0.0159]

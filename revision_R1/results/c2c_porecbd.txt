@@ -1,0 +1,3 @@
+1-CAL pore+CBD eps 0.502 tau 1.85 (4 locations 1.78-1.90) published 1.81-1.87
+1-UNCAL pore+CBD eps 0.591 tau 1.48 (4 locations 1.44-1.54) published 1.45-1.48
+2-UNCAL pore+CBD eps 0.628 tau 1.41 (4 locations 1.36-1.46) published 1.42-1.43

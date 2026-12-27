@@ -1,0 +1,24 @@
+empty box [1. 0. 0.]
+slab parallel (exact 0.4) [0.4 0.  0. ]
+slab blocked [0. 0. 0.] False
+'import TexGen.Core' failed (TexGen is only made available when installing puma with conda on UNIX).
+  self.kf_i = (- roll_xm * self.cond / (roll_xm + self.cond) - roll_xp * self.cond / (roll_xp + self.cond)
+  - roll_ym * self.cond / (roll_ym + self.cond) - roll_yp * self.cond / (roll_yp + self.cond)
+  - roll_zm * self.cond / (roll_zm + self.cond) - roll_zp * self.cond / (roll_zp + self.cond))
+  self.kf_ixm = (roll_xm * self.cond / (roll_xm + self.cond))
+  self.kf_ixp = (roll_xp * self.cond / (roll_xp + self.cond))
+  self.kf_iym = (roll_ym * self.cond / (roll_ym + self.cond))
+  self.kf_iyp = (roll_yp * self.cond / (roll_yp + self.cond))
+  self.kf_izm = (roll_zm * self.cond / (roll_zm + self.cond))
+  self.kf_izp = (roll_zp * self.cond / (roll_zp + self.cond))
+32 dir 0 fv [ 0.25354 -0.00501  0.0234 ] puma1e-6 [ 0.25354 -0.00546  0.0246 ] puma1e-4 diag 0.25354 periodic diag 0.25849 imb 2.1e-06 t fv 0.3 puma3x 1.0
+32 dir 1 fv [-0.04907  0.23898 -0.04241] puma1e-6 [-0.05212  0.23898 -0.04503] puma1e-4 diag 0.23898 periodic diag 0.26154 imb 2.8e-06 t fv 0.2 puma3x 1.0
+32 dir 2 fv [-0.01757 -0.01475  0.14491] puma1e-6 [-0.01875 -0.01529  0.14491] puma1e-4 diag 0.14491 periodic diag 0.17455 imb 7.2e-06 t fv 0.2 puma3x 0.9
+32 dir 0 fv [ 0.17564 -0.02434  0.00293] puma1e-6 [ 0.17564 -0.02587  0.00303] puma1e-4 diag 0.17564 periodic diag 0.17765 imb 5.7e-06 t fv 0.2 puma3x 0.8
+32 dir 1 fv [-0.02487  0.18532 -0.05459] puma1e-6 [-0.02612  0.18532 -0.0579 ] puma1e-4 diag 0.18532 periodic diag 0.2155 imb 1.6e-06 t fv 0.2 puma3x 0.9
+32 dir 2 fv [ 0.0108  -0.04505  0.27701] puma1e-6 [ 0.01127 -0.04793  0.27701] puma1e-4 diag 0.27701 periodic diag 0.2857 imb 2.5e-06 t fv 0.2 puma3x 0.9
+48 dir 0 fv [ 0.24051 -0.01881  0.03904] puma1e-6 [ 0.24051 -0.01967  0.04071] puma1e-4 diag 0.24051 periodic diag 0.25197 imb 2.7e-06 t fv 0.6 puma3x 4.5
+48 dir 1 fv [-0.00817  0.29096  0.00121] puma1e-6 [-0.00845  0.29096  0.00139] puma1e-4 diag 0.29096 periodic diag 0.29873 imb 6.3e-06 t fv 0.6 puma3x 4.5
+48 dir 2 fv [ 0.02211 -0.01184  0.12005] puma1e-6 [ 0.02302 -0.0124   0.12005] puma1e-4 diag 0.12005 periodic diag 0.12773 imb 7.5e-06 t fv 0.7 puma3x 5.8
+timing 64 1.3 s iters 7 imb 1.2e-05
+timing 96 4.4 s iters 12 imb 1.7e-05

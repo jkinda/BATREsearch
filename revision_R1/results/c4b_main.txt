@@ -1,0 +1,5 @@
+1-CAL primary              1C n=8 deficit   0.00% [0.00,0.00]  Q/Qnom PUMA 1.149 Brug 1.149  min c_e pos 487/626 neg 938  ['event: Minimum voltage [V]']
+1-CAL primary              2C n=8 deficit   0.55% [-0.46,1.56]  Q/Qnom PUMA 1.017 Brug 1.023  min c_e pos 44/270 neg 726  ['event: Minimum voltage [V]']
+1-CAL primary              4C n=8 deficit  50.30% [47.81,52.80]  Q/Qnom PUMA 0.251 Brug 0.504  min c_e pos -0/-0 neg 545  ['event: Minimum voltage [V]']
+mesh 60                    4C n=2 deficit  49.91% [21.67,78.14]  Q/Qnom PUMA 0.279 Brug 0.556  min c_e pos -0/-0 neg 540  ['event: Minimum voltage [V]']
+4C change 40->60 pts %: [-2.831, -3.091, -2.943, -3.069]

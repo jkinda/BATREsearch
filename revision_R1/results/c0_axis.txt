@@ -1,0 +1,4 @@
+nmc-1-cal-withcbd-w001-binarized.tif (253, 253, 253) best r=0.945 (next 0.067) perm (2, 1, 0) flips (0, 0, 0) origin [32, 172, 176] -> through-plane = crop axis 2
+nmc-1-cal_generatedCBD_Energy_w0.001.tif (251, 301, 301) best r=0.945 (next 0.056) perm (0, 1, 2) flips (0, 0, 0) origin [48, 148, 148] -> through-plane = crop axis 0
+nmc-1-uncal-withcbd-w001-binarized.tif (252, 252, 252) best r=0.979 (next 0.084) perm (2, 1, 0) flips (0, 0, 0) origin [56, 164, 180] -> through-plane = crop axis 2
+nmc-2-uncal-withcbd-w001-binarized.tif (252, 252, 253) best r=0.980 (next 0.089) perm (0, 1, 2) flips (0, 0, 0) origin [8, 184, 196] -> through-plane = crop axis 0

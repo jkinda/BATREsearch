@@ -1,0 +1,5 @@
+2 C  Bruggeman 1.5: mean error +0.6% mean|err| 0.6% | per-electrode +0.1% / 0.6% (nan 0) | other electrodes +0.6% / 0.6% (nan 0) | 
+2.5 C  Bruggeman 1.5: mean error +15.7% mean|err| 15.7% | per-electrode +0.1% / 3.4% (nan 0) | other electrodes +10.2% / 10.2% (nan 0) | 
+3 C  Bruggeman 1.5: mean error +53.1% mean|err| 53.1% | per-electrode +0.2% / 6.0% (nan 0) | other electrodes +21.5% / 21.5% (nan 0) | 
+mesh 40->60 change % 2.5 {'puma': -0.05, 'brug': 0.01}
+mesh 40->60 change % 3 {'puma': -0.1, 'brug': -0.05}

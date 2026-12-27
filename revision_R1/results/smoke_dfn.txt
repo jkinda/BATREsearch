@@ -1,0 +1,5 @@
+import 13s, pybamm 26.6.0.0
+1C ok 2s: Q=4.938 Ah, V_end=2.500, stop=event: Minimum voltage [V], min c_e neg/pos side = 831/480
+2C ok 1s: Q=4.731 Ah, V_end=2.500, stop=event: Minimum voltage [V], min c_e neg/pos side = 542/58
+4C ok 1s: Q=0.786 Ah, V_end=2.500, stop=event: Minimum voltage [V], min c_e neg/pos side = 405/-0
+exit 0

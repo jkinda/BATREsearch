@@ -1,0 +1,2 @@
+# keep bytes unchanged so that the recorded SHA-256 values can be checked on any system
+revision_R1/** -text

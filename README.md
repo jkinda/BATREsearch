@@ -1,3 +1,8 @@
+> **Branch `revision-R1`.** The scripts, protocols and result data of the revised manuscript EST-D-26-12063
+> (Journal of Energy Storage) are in [`revision_R1/`](revision_R1/README.md).
+> The text below describes the first version of the study. Its key results, including the 1.71× voltage-loss
+> figure and the 24-voxel RVE size, are superseded by the revision.
+
 # Microstructure-Resolved Finite-Volume Homogenisation of Composite Battery Electrodes
 
 **Anisotropic Transport, Statistical Design Maps, and GPR Surrogate Acceleration**

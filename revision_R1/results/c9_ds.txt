@@ -1,0 +1,5 @@
+ds x0.2                    2C n=8 deficit   0.00% [0.00,0.01]  Q/Qnom PUMA 0.457 Brug 0.457  min c_e pos 101/313 neg 787  ['event: Minimum voltage [V]']
+ds x0.2                    4C n=8 deficit  44.70% [42.40,47.00]  Q/Qnom PUMA 0.111 Brug 0.201  min c_e pos -0/-0 neg 656  ['event: Minimum voltage [V]']
+ds x5                      2C n=8 deficit   2.02% [0.42,3.62]  Q/Qnom PUMA 1.199 Brug 1.224  min c_e pos 14/244 neg 705  ['event: Minimum voltage [V]']
+ds x5                      4C n=8 deficit  39.72% [36.64,42.80]  Q/Qnom PUMA 0.452 Brug 0.748  min c_e pos -0/-0 neg 510  ['event: Minimum voltage [V]']
+64 runs, 170 s

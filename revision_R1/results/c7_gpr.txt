@@ -1,0 +1,16 @@
+train 97, test 35, failed ['test_000', 'test_010', 'test_017', 'test_032', 'test_034']
+{'target': 'D_eff_x_m2_s', 'n_train': 78, 'n_test': 30, 'masked': 5, 'loo_r2': 0.772, 'loo_cov': 0.936, 'test_r2': 0.483, 'test_r2_log': 0.382, 'test_cov95': 0.8}
+{'target': 'D_eff_y_m2_s', 'n_train': 85, 'n_test': 31, 'masked': 4, 'loo_r2': 0.808, 'loo_cov': 0.941, 'test_r2': 0.788, 'test_r2_log': 0.77, 'test_cov95': 0.968}
+{'target': 'D_eff_z_m2_s', 'n_train': 82, 'n_test': 29, 'masked': 6, 'loo_r2': 0.719, 'loo_cov': 0.963, 'test_r2': 0.713, 'test_r2_log': 0.494, 'test_cov95': 0.793}
+{'target': 'kappa_eff_x_S_m', 'n_train': 78, 'n_test': 30, 'masked': 5, 'loo_r2': 0.769, 'loo_cov': 0.936, 'test_r2': 0.459, 'test_r2_log': 0.339, 'test_cov95': 0.767}
+{'target': 'kappa_eff_y_S_m', 'n_train': 85, 'n_test': 31, 'masked': 4, 'loo_r2': 0.808, 'loo_cov': 0.941, 'test_r2': 0.788, 'test_r2_log': 0.77, 'test_cov95': 0.968}
+{'target': 'kappa_eff_z_S_m', 'n_train': 82, 'n_test': 29, 'masked': 6, 'loo_r2': 0.687, 'loo_cov': 0.963, 'test_r2': 0.67, 'test_r2_log': 0.521, 'test_cov95': 0.862}
+{'target': 'sigma_eff_x_S_m', 'n_train': 97, 'n_test': 35, 'masked': 0, 'loo_r2': 0.866, 'loo_cov': 0.938, 'test_r2': 0.681, 'test_r2_log': None, 'test_cov95': 0.8}
+{'target': 'sigma_eff_y_S_m', 'n_train': 97, 'n_test': 35, 'masked': 0, 'loo_r2': 0.839, 'loo_cov': 0.928, 'test_r2': 0.717, 'test_r2_log': None, 'test_cov95': 0.829}
+{'target': 'sigma_eff_z_S_m', 'n_train': 97, 'n_test': 35, 'masked': 0, 'loo_r2': 0.901, 'loo_cov': 0.928, 'test_r2': 0.428, 'test_r2_log': None, 'test_cov95': 0.857}
+{'target': 'lambda_eff_x_W_m_K', 'n_train': 97, 'n_test': 35, 'masked': 0, 'loo_r2': 0.906, 'loo_cov': 0.948, 'test_r2': 0.929, 'test_r2_log': None, 'test_cov95': 0.886}
+{'target': 'lambda_eff_y_W_m_K', 'n_train': 97, 'n_test': 35, 'masked': 0, 'loo_r2': 0.922, 'loo_cov': 0.948, 'test_r2': 0.896, 'test_r2_log': None, 'test_cov95': 0.914}
+{'target': 'lambda_eff_z_W_m_K', 'n_train': 97, 'n_test': 35, 'masked': 0, 'loo_r2': 0.964, 'loo_cov': 0.948, 'test_r2': 0.958, 'test_r2_log': None, 'test_cov95': 0.886}
+{'target': 'tortuosity_x', 'n_train': 78, 'n_test': 30, 'masked': 5, 'loo_r2': 0.559, 'loo_cov': 0.936, 'test_r2': 0.028, 'test_r2_log': 0.16, 'test_cov95': 0.767}
+{'target': 'tortuosity_y', 'n_train': 85, 'n_test': 31, 'masked': 4, 'loo_r2': 0.566, 'loo_cov': 0.953, 'test_r2': 0.03, 'test_r2_log': 0.407, 'test_cov95': 0.903}
+{'target': 'tortuosity_z', 'n_train': 82, 'n_test': 29, 'masked': 6, 'loo_r2': 0.004, 'loo_cov': 0.939, 'test_r2': -0.208, 'test_r2_log': -0.189, 'test_cov95': 0.759}

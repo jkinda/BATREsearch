@@ -1,0 +1,9 @@
+cal1_T_w001    1-CAL    (253, 253, 253)  pore/AM/CBD [0.353, 0.501, 0.146] recipe (0.368, 0.493, 0.139) AM voxels identical to group's first set: 1.0
+cal1_T_w099    1-CAL    (253, 253, 253)  pore/AM/CBD [0.359, 0.501, 0.14] recipe (0.368, 0.493, 0.139) AM voxels identical to group's first set: 1.0
+cal1_N_w0001   1-CAL    (251, 301, 301)  pore/AM/CBD [0.4, 0.499, 0.101] recipe (0.368, 0.493, 0.139) AM voxels identical to group's first set: 1.0
+cal1_N_w0999   1-CAL    (251, 301, 301)  pore/AM/CBD [0.4, 0.499, 0.1] recipe (0.368, 0.493, 0.139) AM voxels identical to group's first set: 1.0
+cal1_N_bridge  1-CAL    (251, 301, 301)  pore/AM/CBD [0.401, 0.499, 0.1] recipe (0.368, 0.493, 0.139) AM voxels identical to group's first set: 1.0
+uncal1_w001    1-UNCAL  (252, 252, 252)  pore/AM/CBD [0.47, 0.413, 0.117] recipe (0.491, 0.397, 0.112) AM voxels identical to group's first set: 1.0
+uncal1_w099    1-UNCAL  (252, 252, 252)  pore/AM/CBD [0.466, 0.413, 0.121] recipe (0.491, 0.397, 0.112) AM voxels identical to group's first set: 1.0
+uncal2_w001    2-UNCAL  (252, 252, 253)  pore/AM/CBD [0.51, 0.383, 0.108] recipe (0.518, 0.376, 0.106) AM voxels identical to group's first set: 1.0
+uncal2_w099    2-UNCAL  (252, 252, 253)  pore/AM/CBD [0.506, 0.383, 0.111] recipe (0.518, 0.376, 0.106) AM voxels identical to group's first set: 1.0

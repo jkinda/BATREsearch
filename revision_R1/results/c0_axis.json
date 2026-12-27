@@ -1,0 +1,106 @@
+{
+  "nmc-1-cal-withcbd-w001-binarized.tif": {
+    "full": "nmc-1-cal-blackisporepluscbd",
+    "labels": [
+      0,
+      1,
+      2
+    ],
+    "best": 0.9449742436408997,
+    "second": 0.06677450239658356,
+    "perm": [
+      2,
+      1,
+      0
+    ],
+    "flips": [
+      0,
+      0,
+      0
+    ],
+    "origin": [
+      32,
+      172,
+      176
+    ],
+    "through_plane_axis_of_crop": 2
+  },
+  "nmc-1-cal_generatedCBD_Energy_w0.001.tif": {
+    "full": "nmc-1-cal-blackisporepluscbd",
+    "labels": [
+      0,
+      1,
+      2
+    ],
+    "best": 0.9449933767318726,
+    "second": 0.05620718374848366,
+    "perm": [
+      0,
+      1,
+      2
+    ],
+    "flips": [
+      0,
+      0,
+      0
+    ],
+    "origin": [
+      48,
+      148,
+      148
+    ],
+    "through_plane_axis_of_crop": 0
+  },
+  "nmc-1-uncal-withcbd-w001-binarized.tif": {
+    "full": "nmc-1-uncal-blackisporepluscbd",
+    "labels": [
+      0,
+      1,
+      2
+    ],
+    "best": 0.9793173670768738,
+    "second": 0.08448535948991776,
+    "perm": [
+      2,
+      1,
+      0
+    ],
+    "flips": [
+      0,
+      0,
+      0
+    ],
+    "origin": [
+      56,
+      164,
+      180
+    ],
+    "through_plane_axis_of_crop": 2
+  },
+  "nmc-2-uncal-withcbd-w001-binarized.tif": {
+    "full": "nmc-2-uncal-blackisporepluscbd",
+    "labels": [
+      0,
+      1,
+      2
+    ],
+    "best": 0.9804354310035706,
+    "second": 0.08883742988109589,
+    "perm": [
+      0,
+      1,
+      2
+    ],
+    "flips": [
+      0,
+      0,
+      0
+    ],
+    "origin": [
+      8,
+      184,
+      196
+    ],
+    "through_plane_axis_of_crop": 0
+  }
+}

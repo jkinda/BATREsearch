@@ -1,0 +1,30 @@
+data: <repository>/data
+nrel_battery_microstructures\graphite-5-cal-blackisporepluscbd.tif | (961, 248, 251) uint8 | {'XResolution': '(72, 1)', 'ResolutionUnit': '2'}
+nrel_battery_microstructures\nmc-1-cal-blackisporepluscbd.tif | (320, 600, 604) uint8 | {'XResolution': '(72, 1)', 'ResolutionUnit': '2'}
+nrel_battery_microstructures\nmc-1-cal_generatedCBD_bridge.tif | (251, 301, 301) uint8 | {'XResolution': '(72, 1)', 'ResolutionUnit': '2'}
+nrel_battery_microstructures\nmc-1-cal_generatedCBD_Energy_w0.001.tif | (251, 301, 301) uint8 | {'XResolution': '(72, 1)', 'ResolutionUnit': '2'}
+nrel_battery_microstructures\nmc-1-cal_generatedCBD_Energy_w0.999.tif | (251, 301, 301) uint8 | {'XResolution': '(72, 1)', 'ResolutionUnit': '2'}
+nrel_battery_microstructures\nmc_1_uncal_withcbd_w001_binarized.tif | (252, 252, 252) uint8 | {'XResolution': '(72, 1)', 'ResolutionUnit': '2'}
+Toda NMC532 398 x 398 x 398 mm3\nmc-1-cal-blackisporepluscbd.tif | (320, 600, 604) uint8 | {'XResolution': '(72, 1)', 'ResolutionUnit': '2'}
+Toda NMC532 398 x 398 x 398 mm3\nmc-1-cal-expectedporsoity.tif | (256, 600, 604) uint8 | {'XResolution': '(72, 1)', 'ResolutionUnit': '2'}
+Toda NMC532 398 x 398 x 398 mm3\nmc-1-cal-greyscale.tif | (596, 973, 924) uint16 | {'ImageDescription': 'BoundingBox 0 367.055 0 386.541 73.5701 310.187'}
+Toda NMC532 398 x 398 x 398 mm3\nmc-1-cal-withcbd-w001-binarized.tif | (253, 253, 253) uint8 | {'XResolution': '(72, 1)', 'ResolutionUnit': '2'}
+Toda NMC532 398 x 398 x 398 mm3\nmc-1-cal-withcbd-w099-binarized.tif | (253, 253, 253) uint8 | {'XResolution': '(72, 1)', 'ResolutionUnit': '2'}
+Toda NMC532 398 x 398 x 398 mm3\nmc-1-uncal-blackisporepluscbd.tif | (367, 581, 613) uint8 | {'XResolution': '(72, 1)', 'ResolutionUnit': '2'}
+Toda NMC532 398 x 398 x 398 mm3\nmc-1-uncal-expectedporsoity.tif | (367, 581, 613) uint8 | {'XResolution': '(72, 1)', 'ResolutionUnit': '2'}
+Toda NMC532 398 x 398 x 398 mm3\nmc-1-uncal-withcbd-w001-binarized.tif | (252, 252, 252) uint8 | {'XResolution': '(72, 1)', 'ResolutionUnit': '2'}
+Toda NMC532 398 x 398 x 398 mm3\nmc-1-uncal-withcbd-w099-binarized.tif | (252, 252, 252) uint8 | {'XResolution': '(72, 1)', 'ResolutionUnit': '2'}
+Toda NMC532 398 x 398 x 398 mm3\nmc-2-uncal-blackisporepluscbd.tif | (271, 621, 646) uint8 | {'XResolution': '(72, 1)', 'ResolutionUnit': '2'}
+Toda NMC532 398 x 398 x 398 mm3\nmc-2-uncal-expectedporsoity.tif | (212, 621, 646) uint8 | {'XResolution': '(72, 1)', 'ResolutionUnit': '2'}
+Toda NMC532 398 x 398 x 398 mm3\nmc-2-uncal-withcbd-w001-binarized.tif | (252, 252, 253) uint8 | {'XResolution': '(72, 1)', 'ResolutionUnit': '2'}
+Toda NMC532 398 x 398 x 398 mm3\nmc-2-uncal-withcbd-w099-binarized.tif | (252, 252, 253) uint8 | {'XResolution': '(72, 1)', 'ResolutionUnit': '2'}
+
+nmc-1-uncal-withcbd-w001-binarized.tif: labels {0: 0.47, 1: 0.413, 2: 0.117}
+  phase 0: local-maximum inscribed diameter median 10.4, p90 17.1 voxels -> 4.1/6.8 um at 0.398 um; 16.4/27.0 um at 1.58 um
+  phase 1: local-maximum inscribed diameter median 14.0, p90 24.2 voxels -> 5.6/9.6 um at 0.398 um; 22.1/38.2 um at 1.58 um
+  phase 2: local-maximum inscribed diameter median 4.5, p90 4.5 voxels -> 1.8/1.8 um at 0.398 um; 7.1/7.1 um at 1.58 um
+
+nmc-1-cal-withcbd-w001-binarized.tif: labels {0: 0.353, 1: 0.501, 2: 0.146}
+  phase 0: local-maximum inscribed diameter median 8.2, p90 14.1 voxels -> 3.3/5.6 um at 0.398 um; 13.0/22.3 um at 1.58 um
+  phase 1: local-maximum inscribed diameter median 15.6, p90 23.5 voxels -> 6.2/9.4 um at 0.398 um; 24.7/37.1 um at 1.58 um
+  phase 2: local-maximum inscribed diameter median 4.5, p90 4.5 voxels -> 1.8/1.8 um at 0.398 um; 7.1/7.1 um at 1.58 um
